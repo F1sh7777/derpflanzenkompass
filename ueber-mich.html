@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Über mich · Pflanzenkompass</title>
+<meta name="description" content="Wer hinter dem Pflanzenkompass steckt: Finn, 20, Köln, vegan seit Herbst 2026.">
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-var-latin.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-400-latin.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(fonts/figtree-800-latin.woff2) format("woff2")}
+:root{--bg:#ffffff;--ink:#2b2f2c;--main:#1e8a5f;--lime:#c6e36b;--mint:#e6f4ee;--petrol:#1c6e73;--mute:#5a625c;--line:#2b2f2c26;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(16px,3vw,40px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.disp{font-family:Archivo,sans-serif;font-weight:800;font-stretch:68%;text-transform:uppercase;letter-spacing:-.01em;line-height:.86}
+
+/* Kopf */
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);font:800 13px/1 Figtree,sans-serif;text-transform:uppercase;letter-spacing:.04em;mix-blend-mode:difference;color:#fff}
+.nav{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.nav.hide{transform:translateY(-110%)}.nav:focus-within{transform:none}@media(prefers-reduced-motion:reduce){.nav{transition:none}}
+.nav a{text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.nav a::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;transform:scale(0);transition:transform .4s var(--ease)}
+.nav a.on::before{transform:scale(1)}
+.nav .links{display:flex;gap:clamp(14px,4vw,64px)}
+@media(max-width:640px){.nav .links a:not(.keep){display:none}}
+
+/* Held: Name bleibt stehen, Foto schiebt sich darüber */
+.hero{position:relative;height:190vh}
+.name{position:sticky;top:0;height:100vh;display:flex;align-items:flex-start;justify-content:center;padding-top:54px;overflow:hidden}
+.name h1{margin:0;font-size:44vw;color:var(--ink);white-space:nowrap}
+.name h1 span{display:inline-block;transform:translateY(105%);animation:up 1.1s var(--ease) forwards}
+.name h1 span:nth-child(2){animation-delay:.06s}.name h1 span:nth-child(3){animation-delay:.12s}.name h1 span:nth-child(4){animation-delay:.18s}
+@keyframes up{to{transform:none}}
+.portrait{position:absolute;left:50%;top:max(52vh,calc(38vw + 150px));width:min(560px,78vw);transform:translateX(-50%);border-radius:clamp(24px,4vw,48px);overflow:hidden;box-shadow:0 40px 80px -40px #0007}
+.portrait img{width:100%;aspect-ratio:3/4.4;object-fit:cover}
+.hello{position:absolute;left:var(--pad);right:var(--pad);top:calc(54px + 38vw);display:flex;justify-content:space-between;gap:20px;font:800 clamp(14px,1.4vw,17px)/1.3 Figtree,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.hello .line{font:700 clamp(20px,2.4vw,34px)/1.15 Archivo,sans-serif;font-stretch:80%;text-transform:none;letter-spacing:-.02em;max-width:22ch}
+.hello{align-items:flex-start}
+.hello em{font-style:normal;color:var(--mute)}
+@media(max-width:640px){.hero{height:150vh}.hello{flex-direction:column;gap:4px}.follow .row small{display:none}}
+
+.scrollhint{position:fixed;left:50%;bottom:22px;z-index:25;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font:800 12px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--ink);transition:opacity .4s}
+.scrollhint i{width:2px;height:34px;background:linear-gradient(var(--ink) 50%,transparent 50%);background-size:2px 68px;animation:drip 1.6s linear infinite}
+@keyframes drip{from{background-position:0 -34px}to{background-position:0 34px}}
+.scrollhint.gone{opacity:0;pointer-events:none}
+/* Abschnitte */
+section{padding:clamp(80px,12vw,180px) var(--pad)}
+.kicker{font:800 13px/1 Figtree,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 22px;display:flex;align-items:center;gap:8px}
+.kicker::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--main)}
+.big{font-size:clamp(46px,9vw,150px);margin:0}
+.big .hl{background:linear-gradient(transparent 58%,var(--lime) 58% 92%,transparent 92%);padding:0 .06em}
+.lead{max-width:640px;font-size:clamp(18px,1.6vw,22px);margin:28px 0 0}
+
+/* Geschichte: Kapitel */
+.ch{display:block;padding:clamp(40px,6vw,80px) 0;border-top:1.5px solid var(--line)}
+.ch:last-child{border-bottom:1.5px solid var(--line)}
+.ch .when{font:800 14px/1.2 Figtree,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding-top:.6em}
+.ch h3{font-size:clamp(36px,6.4vw,104px);margin:0}
+.ch .since{display:block;margin-top:10px;font:800 14px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.ch p.note{font-weight:800;font-size:15px;color:var(--mute);margin-top:14px}
+.ch p{max-width:600px;margin:18px 0 0;font-size:clamp(17px,1.4vw,20px)}
+@media(max-width:640px){.ch{grid-template-columns:1fr;gap:6px}}
+
+/* Vollbild-Foto mit leichtem Zoom beim Scrollen */
+.full{padding:0 var(--pad)}
+.full figure{margin:0;border-radius:clamp(24px,4vw,48px);overflow:hidden;position:relative;height:min(92vh,900px)}
+.full img,.full video{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.12));transition:transform .2s linear}
+.full figcaption{position:absolute;left:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);color:#fff;text-shadow:0 2px 24px #0009}
+.full figcaption .disp{font-size:clamp(40px,7vw,120px);display:block}
+.full figcaption small{font:800 13px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+
+/* Sport-Liste mit Foto am Mauszeiger */
+.list{list-style:none;margin:0;padding:0}
+.list li{border-top:1.5px solid var(--line)}
+.list li:last-child{border-bottom:1.5px solid var(--line)}
+.list .row{display:flex;align-items:center;gap:16px;padding:clamp(10px,1.6vw,22px) 0;text-decoration:none;cursor:default}
+.list .row .disp{font-size:clamp(40px,8vw,128px);transition:transform .5s var(--ease),color .3s}
+.list .row::before{content:'';flex:none;width:clamp(10px,1.2vw,16px);height:clamp(10px,1.2vw,16px);border-radius:50%;background:var(--ink);transition:background .3s,transform .4s var(--ease)}
+.list .row small{margin-left:auto;font:800 13px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:right}
+.list .row .th{display:none;width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
+@media(hover:hover){.list .row:hover .disp{transform:translateX(18px);color:var(--main)}.list .row:hover::before{background:var(--lime);transform:scale(1.4)}}
+@media(hover:none){.list .row .th{display:block}}
+.cursorpic{position:fixed;left:0;top:0;z-index:20;width:clamp(180px,20vw,300px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .35s var(--ease);box-shadow:0 30px 60px -30px #0008}
+.cursorpic.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cursorpic img{width:100%;height:100%;object-fit:cover}
+.a-link{display:inline-block;margin-top:22px;font-weight:800}
+
+/* Tiere: Galerie quer */
+.gal{display:flex;gap:clamp(10px,1.5vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--pad) 20px;margin:40px calc(var(--pad)*-1) 0;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:none;margin:0;width:clamp(240px,30vw,420px);aspect-ratio:4/5;border-radius:clamp(20px,3vw,36px);overflow:hidden;scroll-snap-align:start}
+.gal figure.wide{width:clamp(320px,50vw,700px)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+@media(hover:hover){.gal figure:hover img{transform:scale(1.05)}}
+.hint{font:800 13px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-top:6px}
+
+/* Warum */
+.why{background:#0d3b3d;color:#fff;position:relative;overflow:hidden;isolation:isolate}.why .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.why::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b2f31f0 0%,#0b2f31b8 55%,#0b2f3166 100%);z-index:-1}.why .kicker{color:#cfe9e0}.why .hl{color:var(--lime,#c6e36b);background:none}.why .lead{color:#fff}
+.why .big{max-width:14ch}
+
+/* Folgen */
+.follow .row{cursor:pointer}
+.follow .row .disp{font-size:clamp(44px,9vw,150px)}
+
+/* Fuß */
+.foot{padding:40px var(--pad) 0;overflow:hidden}
+.foot .bar{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:800 13px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.foot .bar a{text-decoration:none}
+.foot .huge{font-size:44vw;margin:10px 0 -.17em;text-align:center;color:var(--main)}
+
+/* Fotos fliegen durch */
+.fly{height:480vh;padding:0;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.flyt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:2;font-size:clamp(52px,10vw,170px);pointer-events:none}
+.fp{position:absolute;top:0;margin:0;border-radius:clamp(14px,2vw,28px);overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -30px #0007;will-change:transform;z-index:1}
+.fp:nth-of-type(even){z-index:3}
+.fp img{width:100%;height:100%;object-fit:cover}
+@media(max-width:640px){.fly{height:430vh}}
+.sportsec{padding-top:clamp(40px,6vw,80px)}
+.slide li{will-change:transform}
+@media(prefers-reduced-motion:reduce){.fly{height:auto;padding:clamp(80px,12vw,180px) var(--pad)}.stage{position:static;height:auto;overflow:visible;display:flex;flex-wrap:wrap;gap:12px}.flyt{position:static;transform:none;width:100%;text-align:left;margin-bottom:30px}.fp{position:static;width:calc(33% - 8px)!important;transform:none!important}}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;text-decoration:none}.skip:focus{top:10px}
+:focus-visible{outline:3px solid var(--main);outline-offset:3px}
+/* Einblenden beim Scrollen */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.name h1 span{transform:none}.js .rv{opacity:1;transform:none}.full img,.full video{transform:none}}
+.probe{position:fixed;right:12px;bottom:12px;z-index:40;background:var(--ink);color:#fff;font:800 12px Figtree,sans-serif;padding:8px 12px;border-radius:999px}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<header class="nav">
+  <a href="index.html#start" class="keep">Pflanzenkompass</a>
+  <nav class="links" aria-label="Abschnitte">
+    <a href="#geschichte">Geschichte</a><a href="#folgen" class="keep">Folgen</a>
+  </nav>
+</header>
+
+<a class="skip" href="#geschichte">Zum Inhalt springen</a>
+<main>
+<div class="hero" id="top">
+  <div class="name"><h1 class="disp" aria-label="Finn"><span>F</span><span>i</span><span>n</span><span>n</span></h1>
+  </div>
+  <div class="hello"><span class="line">Früher hab ich über Veganer gelacht, heute bin ich einer.</span><em>20 · Köln · vegan seit Herbst 2026</em></div>
+  <a class="scrollhint" href="#geschichte" aria-label="Runterscrollen"><span>Scroll runter</span><i></i></a>
+  <div class="portrait"><img src="bilder/ich/portrait.jpg" alt="Finn nachts in einer Altstadtgasse"></div>
+</div>
+
+<section id="geschichte">
+  <p class="kicker rv">Meine Geschichte</p>
+  <h2 class="big disp rv">Ich war nicht <span class="hl">immer</span> vegan.</h2>
+  <div style="margin-top:clamp(50px,7vw,100px)">
+    <div class="ch rv"><div><h3 class="disp">Nie hinterfragt</h3><span class="since">früher</span><p>Ich bin mit Tierprodukten aufgewachsen und habe nie darüber nachgedacht. Kam das Thema auf, habe ich auch mal einen Witz über Veganer gemacht. Fett, Knorpel und Stallgeschmack fand ich zwar eklig. Geändert habe ich trotzdem nichts.</p></div></div>
+    <div class="ch rv"><div><h3 class="disp">Dominion</h3><span class="since">Sommer 2026</span><p>Jemand aus meinem Umfeld zeigte mir den Film <a href="https://www.youtube.com/watch?v=V7DrljVAaYk">Dominion</a>. Zum ersten Mal habe ich hingeschaut, wie es den Tieren wirklich geht. Mein erster Gedanke: In Deutschland ist das bestimmt ganz anders. Dann habe ich nachgelesen. Es ist nicht so anders, wie ich dachte.</p><p class="note">Schwer anzusehen, aber Realität. <a href="index.html#aufklaerung">Was hier in Deutschland passiert →</a></p></div></div>
+    <div class="ch rv"><div><h3 class="disp">Erst vegetarisch</h3><p>Ich wollte für keinen Tod mehr verantwortlich sein. Ein paar Wochen war ich Vegetarier. Doch je mehr ich hinterfragt und nachgedacht habe, desto klarer wurde mir: Auch für Milch und Eier sterben Tiere.</p></div></div>
+    <div class="ch rv"><div><h3 class="disp">Vegan</h3><span class="since">seit Herbst 2026</span><p>Die Umstellung war leichter als gedacht. Rezepte und Alternativen findest du heute in Sekunden, ob auf Social Media, bei Google oder mit KI. Schwerer war etwas anderes: zu merken, wie viele Menschen Tiere lieben und sie trotzdem essen. Bis vor Kurzem war ich einer davon.</p><p>Was sich verändert hat? Dafür ist es nach ein paar Monaten noch zu früh. Aber ich fühle mich besser, weil für mich keine Tiere mehr ausgebeutet werden.</p></div></div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+<section class="why"><video class="bgv" src="bilder/ich/schildkroete.mp4" poster="bilder/ich/schildkroete.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video><div class="bgv-in">
+  <p class="kicker rv">Warum diese Seite</p>
+  <h2 class="big disp rv">Ohne erhobenen <span class="hl">Zeigefinger</span>.</h2>
+  <p class="lead rv">Ich möchte Veganismus für alle zugänglicher machen, Probleme ansprechen und gemeinsam nach Lösungen suchen. Ich weiß selbst, wie es ist, etwas einfach nicht zu wissen.</p>
+</div></section>
+
+<section class="follow" id="folgen">
+  <p class="kicker rv">Folge mir</p>
+  <ul class="list">
+    <li class="rv"><a class="row" href="https://www.instagram.com/finn_schrdr06/" rel="noopener"><span class="disp">Instagram</span><small>@finn_schrdr06</small></a></li>
+    <li class="rv"><a class="row" href="https://www.tiktok.com/@__fisch_" rel="noopener"><span class="disp">TikTok</span><small>@__fisch_</small></a></li>
+    <li class="rv"><a class="row" href="https://www.strava.com/athletes/198951053" rel="noopener"><span class="disp">Strava</span><small>Laufen und mehr</small></a></li>
+  </ul>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="bar"><a href="index.html#start">← Zurück zum Pflanzenkompass</a><a href="mailto:pflanzenkompass@icloud.com">pflanzenkompass@icloud.com</a><a href="index.html#impressum">Impressum</a><a href="index.html#datenschutz">Datenschutz</a><a href="#top">Nach oben ↑</a></div>
+  <div class="huge disp" aria-hidden="true">Finn</div>
+</footer>
+<div class="cursorpic" id="cp" aria-hidden="true"><img alt=""></div>
+
+<script>
+/* Sportarten: Foto später einfach eintragen (bilder/ich/…) */
+const SPORT=[
+ ['Fußball','über 15 Jahre','bilder/ich/fussball-kind.jpg'],
+ ['Gym','Kraft','bilder/ich/gym.jpg'],
+ ['Padel','ganz neu dabei',''],
+ ['Laufen','auf Strava',''],
+ ['Schwimmen','im offenen Meer','bilder/ich/schwimmen.jpg'],
+ ['Tauchen','Tauchlehrer','bilder/ich/taucher.jpg']
+];
+if(document.getElementById('sportList'))document.getElementById('sportList').innerHTML=SPORT.map(s=>`<li><div class="row"${s[2]?` data-img="${s[2]}"`:''}><span class="disp">${s[0]}</span><small>${s[1]}</small>${s[2]?`<img class="th" src="${s[2]}" alt="" loading="lazy">`:''}</div></li>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Einblenden */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* Aktiver Punkt im Menü */
+const links=[...document.querySelectorAll('.nav .links a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['geschichte','folgen'].forEach(id=>{const el=document.getElementById(id);if(el)so.observe(el)});
+/* Zoom der großen Bilder beim Scrollen */
+const zs=[...document.querySelectorAll('.zoom')];
+function onScroll(){if(reduce)return;const h=innerHeight;zs.forEach(f=>{const r=f.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const p=Math.min(1,Math.max(0,(h-r.top)/(h+r.height)));f.firstElementChild.style.setProperty('--z',(1.14-p*.14).toFixed(3))})}
+const sh=document.querySelector('.scrollhint');addEventListener('scroll',()=>sh.classList.toggle('gone',scrollY>80),{passive:true});
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* Foto folgt der Maus */
+const cp=document.getElementById('cp'),ci=cp.querySelector('img');
+if(matchMedia('(hover:hover)').matches){
+ let x=0,y=0,tx=0,ty=0,run=false;
+ const loop=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;cp.style.left=x+'px';cp.style.top=y+'px';if(run)requestAnimationFrame(loop)};
+ document.querySelectorAll('.row[data-img]').forEach(r=>{
+  r.addEventListener('mouseenter',e=>{ci.src=r.dataset.img;tx=x=e.clientX;ty=y=e.clientY;cp.classList.add('on');if(!run){run=true;loop()}});
+  r.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
+  r.addEventListener('mouseleave',()=>{cp.classList.remove('on');run=false});
+ });
+}
+/* Videos nur abspielen, wenn sichtbar */
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(reduce){v.pause();return}e.isIntersecting?v.play().catch(()=>{}):v.pause()}));
+document.querySelectorAll('video').forEach(v=>vo.observe(v));
+</script>
+<script>(()=>{const n=document.querySelector('header.nav');if(!n)return;let y=scrollY,t=0;addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const c=scrollY,d=c-y;if(Math.abs(d)>6){n.classList.toggle('hide',d>0&&c>120);y=c}})},{passive:true})})()</script>
+</body>
+</html>
