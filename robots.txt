@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://derpflanzenkompass.de/sitemap.xml

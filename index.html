@@ -4,15 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pflanzenkompass – pflanzlich gesagt</title>
-<meta name="claude:search" content="Pflanzenkompass: deutschsprachige Website über Veganismus mit Studien-Dossiers, Spickzettel für Diskussionen, Erste Schritte, Einkaufen, Siegeln, Aktivismus und Organisationen. Design 3.">
-<meta name="description" content="Fakten mit Quellen, Antworten auf häufige Einwände und Tipps für den Alltag: alles rund um vegan leben, für Einsteiger und Erfahrene.">
+<meta name="description" content="Fakten mit Quellen, Antworten auf häufige Einwände und Tipps für den Alltag: alles rund um vegan leben, für Einsteiger und Erfahrene."><!--seo--><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="canonical" href="https://derpflanzenkompass.de/"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Pflanzenkompass"><meta property="og:title" content="Pflanzenkompass – pflanzlich gesagt"><meta property="og:description" content="Fakten mit Quellen, Antworten auf häufige Einwände und Tipps für den Alltag: alles rund um vegan leben, für Einsteiger und Erfahrene."><meta property="og:url" content="https://derpflanzenkompass.de/"><meta property="og:image" content="https://derpflanzenkompass.de/bilder/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ein junges Kalb schaut in die Kamera, daneben der Schriftzug Pflanzenkompass: pflanzlich gesagt"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pflanzenkompass – pflanzlich gesagt"><meta name="twitter:description" content="Fakten mit Quellen, Antworten auf häufige Einwände und Tipps für den Alltag: alles rund um vegan leben, für Einsteiger und Erfahrene."><meta name="twitter:image" content="https://derpflanzenkompass.de/bilder/og.jpg"><!--/seo-->
 <meta name="theme-color" content="#163d2a">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="de_DE">
-<meta property="og:title" content="Pflanzenkompass – pflanzlich gesagt">
-<meta property="og:site_name" content="Pflanzenkompass">
-<meta property="og:description" content="Fakten mit Quellen, Antworten auf häufige Einwände und Tipps für den Alltag rund um vegan leben.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163d2a'/%3E%3Cpath d='M22 6C11 8 7 15 9 26c9-2 15-9 13-20z' fill='%236fd6a0'/%3E%3Cpath d='M9 26C13 19 17 13 22 6' stroke='%23163d2a' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <style>
 /* Schriften lokal (kein Abruf bei Google, DSGVO) */
 @font-face {
@@ -869,6 +862,8 @@ html .spk-grp[hidden],html .spk[hidden]{display:none!important}
 .shint3 svg{animation:shint3 1.6s ease-in-out infinite}
 @keyframes shint3{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
 @media(prefers-reduced-motion:reduce){.shint3 svg{animation:none}.shint3{transition:none}}
+@media(max-width:700px){.shint3{display:none}}
+
 .crumb3 .home3{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}.crumb3 .home3:hover{color:var(--main)}
 html .top .in:has(.home3b){gap:8px}html .top .home3b{margin-left:auto}html .top .home3b+.back{margin-left:0}@media(max-width:400px){html .top .home3b{padding:0 12px}}
 /* Alltagstipps: farbige Themenfelder (19.12.) */
@@ -931,6 +926,9 @@ section[data-p=community] .body{background:linear-gradient(180deg,#fff 0,#f1effa
 section[data-p=sport] .body{background:linear-gradient(180deg,#fff 0,#e9f3f4 360px,#fff 900px)}
 @media(max-width:520px){.at3 .at3b ul.clean li{padding:10px 12px}}
 .at3row .at3h h2{font-size:clamp(24px,2.7vw,40px)}.at3row .at3n{font-size:clamp(44px,5vw,70px)}
+
+.fact>a{display:inline-flex;align-items:center;min-height:28px}
+.note3 small a{display:inline-block;padding:5px 0}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -1003,8 +1001,8 @@ section[data-p=sport] .body{background:linear-gradient(180deg,#fff 0,#e9f3f4 360
 <!-- DOSSIERS -->
 <section data-p="dossiers"><div class="body pad"><div class="in">
   <p class="lead">50 Dossiers fassen Studien und Zahlen zu einem Thema zusammen. Jedes beginnt mit den stärksten Argumenten auf einen Blick, danach kommen Statistiken, Studien und häufige Einwände. Alle Angaben mit Quelle.</p>
-  <div class="note"><strong>Geprüft</strong>Im Dezember 2026 wurden alle 191 Quellen-Links der ersten 23 Dossiers einzeln nachgeprüft, danach auch die 20 neueren Dossiers. Gefundene Fehler wurden korrigiert. Jedes Dossier trägt ein „Stand“-Datum.</div>
-  <div id="dossierList"></div>
+  <div class="note"><strong>Stand der Prüfung</strong>Im Dezember 2026 wurden die Quellen-Links von 43 der 50 Dossiers einzeln nachgeprüft, gefundene Fehler wurden korrigiert. Die sieben neuesten (Landwirtschaft, Pestizide und Insekten, Lebensmittel-Ruf, Psyche, Religion, Politik und Recht, Pferde, Exoten und Aquarium) sind noch nicht einzeln durchgesehen. Links können sich ändern: Ist einer tot oder falsch, schreib mir bitte. Jedes Dossier trägt ein „Stand“-Datum.</div>
+  <div id="dossierList"><div class="dgroup"><h3>Tiere als Nahrung <span style="color:var(--mute);font-weight:400">11</span></h3><div class="chips"><a href="dossier-rinder.html">Rinder</a><a href="dossier-schweine.html">Schweine</a><a href="dossier-huehner.html">Hühner</a><a href="dossier-schafe-ziegen.html">Schafe und Ziegen</a><a href="dossier-puten-enten-gaense.html">Puten, Enten, Gänse</a><a href="dossier-milch.html">Milch</a><a href="dossier-eier.html">Eier</a><a href="dossier-honig.html">Honig</a><a href="dossier-tiertransporte.html">Tiertransporte</a><a href="dossier-haltungsformen.html">Haltungsformen und Labels</a><a href="dossier-jagd.html">Jagd und Wildfleisch</a></div></div><div class="dgroup"><h3>Fische und Meerestiere <span style="color:var(--mute);font-weight:400">5</span></h3><div class="chips"><a href="dossier-thunfisch.html">Thunfisch</a><a href="dossier-lachs.html">Lachs</a><a href="dossier-fischzucht.html">Fische aus Zuchtfarmen</a><a href="dossier-fischfang.html">Gefangene Fische</a><a href="dossier-krustentiere.html">Krustentiere und Muscheln</a></div></div><div class="dgroup"><h3>Kleidung und Produkte <span style="color:var(--mute);font-weight:400">4</span></h3><div class="chips"><a href="dossier-wolle.html">Wolle</a><a href="dossier-pelz.html">Pelz</a><a href="dossier-leder-daunen-seide.html">Leder, Daunen, Seide</a><a href="dossier-versteckte-bestandteile.html">Versteckte tierische Bestandteile</a></div></div><div class="dgroup"><h3>Tierversuche <span style="color:var(--mute);font-weight:400">3</span></h3><div class="chips"><a href="dossier-tierversuche-medizin.html">Medizin</a><a href="dossier-tierversuche-kosmetik.html">Kosmetik</a><a href="dossier-tierversuche-sonstige.html">Sonstige Tierversuche</a></div></div><div class="dgroup"><h3>Umwelt, Menschen, Gesellschaft <span style="color:var(--mute);font-weight:400">12</span></h3><div class="chips"><a href="dossier-rodung.html">Rodung und Artensterben</a><a href="dossier-pandemien.html">Pandemien und Antibiotikaresistenzen</a><a href="dossier-schlachthoefe.html">Menschen in Schlachthöfen</a><a href="dossier-unterhaltung.html">Tiere in der Unterhaltung</a><a href="dossier-feminismus.html">Feminismus und Veganismus</a><a href="dossier-guelle.html">Gülle, Nitrat und Grundwasser</a><a href="dossier-welternaehrung.html">Welternährung</a><a href="dossier-haustiere.html">Haustiere und Tierfutter</a><a href="dossier-landwirtschaft.html">Landwirtschaft im Wandel</a><a href="dossier-pestizide-insekten.html">Pestizide und Insektensterben</a><a href="dossier-politik-recht.html">Politik und Recht</a><a href="dossier-pferde-exoten-aquarium.html">Pferde, Exoten und Aquarium</a></div></div><div class="dgroup"><h3>Psychologie und Kultur <span style="color:var(--mute);font-weight:400">3</span></h3><div class="chips"><a href="dossier-fleischparadox.html">Fleischparadox</a><a href="dossier-kultur.html">Kultur, Tradition und „Privileg“</a><a href="dossier-religion.html">Religion und Veganismus</a></div></div><div class="dgroup"><h3>Veganismus allgemein <span style="color:var(--mute);font-weight:400">9</span></h3><div class="chips"><a href="dossier-nachhaltigkeit.html">Nachhaltigkeit</a><a href="dossier-oekonomie.html">Ökonomie</a><a href="dossier-ethik.html">Ethik</a><a href="dossier-gesundheit.html">Gesundheit</a><a href="dossier-zahlen.html">Interessante Zahlen</a><a href="dossier-sport-tauchen.html">Sport</a><a href="dossier-ersatzprodukte.html">Ersatzprodukte und Soja-Mythen</a><a href="dossier-zukunft.html">Zukunft: Zellkultur, Fermentation, Insekten</a><a href="dossier-lebensmittel-ruf.html">Avocado, Mandeln, Kakao, Palmöl</a></div></div><div class="dgroup"><h3>Veganismus ist für alle <span style="color:var(--mute);font-weight:400">3</span></h3><div class="chips"><a href="dossier-allergien.html">Allergien, Unverträglichkeiten, Medikamente</a><a href="dossier-krankheiten.html">Krankheiten und Lebensphasen</a><a href="dossier-psyche.html">Psyche und Ernährung</a></div></div></div>
 </div></div></section>
 
 <!-- SPICKZETTEL -->
@@ -1307,7 +1305,7 @@ section[data-p=sport] .body{background:linear-gradient(180deg,#fff 0,#e9f3f4 360
     <div class="fact"><div class="big">12 Wochen</div><p>Krafttraining: Vegane und Fleisch essende Teilnehmende bauten gleich viel Muskeln und Kraft auf, bei gleicher Eiweißmenge (Hevia-Larraín et al. 2021, Sports Medicine, 38 Personen).</p><a href="https://agencia.fapesp.br/vegan-and-omnivorous-diets-promote-equivalent-muscle-mass-gain-study-shows/35898">Zur Studie →</a></div>
     <div class="fact"><div class="big">12,2 min</div><p>hielten vegane Frauen im Ausdauertest bei 70 % Belastung durch, Fleisch essende 8,8 min, bei gleicher Kraft (Boutros et al. 2020).</p><a href="dossier-sport-tauchen.html">Im Dossier →</a></div>
     <div class="fact"><div class="big">1,4–2,0 g</div><p>Eiweiß pro Kilo Körpergewicht und Tag reichen den meisten Trainierenden für Muskelaufbau und -erhalt (International Society of Sports Nutrition, 2017).</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/">Positionspapier →</a></div>
-    <div class="fact"><div class="big">555 kg</div><p>trug der vegane Strongman Patrik Baboumian 2013 bei seinem Weltrekord im Yoke Walk über 10 Meter. 2011 wurde er „Deutschlands stärkster Mann“.</p><a href="https://en.wikipedia.org/wiki/Patrik_Baboumian">Mehr über ihn →</a></div>
+    <div class="fact"><div class="big">+80 %</div><p>stieg der Omega-3-Wert DHA im Blutplasma, ob aus Algenöl-Kapseln oder aus gekochtem Lachs (32 gesunde Erwachsene, 2008). Für Algenöl stirbt kein Fisch.</p><a href="https://pubmed.ncbi.nlm.nih.gov/18589030/">Zur Studie →</a></div>
   </div>
 
   <div class="split one3">
@@ -1368,7 +1366,7 @@ section[data-p=sport] .body{background:linear-gradient(180deg,#fff 0,#e9f3f4 360
 
 <section data-p="datenschutz"><div class="body pad"><div class="in">
   <h2>Kurz gesagt</h2>
-  <p>Diese Website setzt keine Cookies, nutzt kein Tracking und keine Analyse-Tools und speichert nichts in deinem Browser. Schriften und Bilder liegen auf dem eigenen Server. Deshalb gibt es auch kein Cookie-Banner.</p>
+  <p>Diese Website setzt keine Cookies, nutzt kein Tracking und keine Analyse-Tools und speichert nichts in deinem Browser. Schriften und Bilder kommen zusammen mit der Seite von GitHub Pages (siehe Hosting) und werden nicht von weiteren Diensten nachgeladen. Deshalb gibt es auch kein Cookie-Banner.</p>
   <h2>Verantwortlich</h2>
   <p>Finn Schröder, c/o Akteno#3299, Am Hauptbahnhof 12, 60329 Frankfurt am Main<br>E-Mail: <a href="mailto:pflanzenkompass@icloud.com">pflanzenkompass@icloud.com</a></p>
   <h2>Hosting und Server-Protokolle</h2>
@@ -1378,7 +1376,7 @@ section[data-p=sport] .body{background:linear-gradient(180deg,#fff 0,#e9f3f4 360
   <h2>Keine Cookies, kein Tracking</h2>
   <p>Es werden keine Cookies gesetzt und keine Daten im Browser gespeichert. Es gibt keine Besucherzählung, keine Werbung und keine eingebetteten Inhalte von anderen Anbietern.</p>
   <h2>Schriften, Bilder und Filme</h2>
-  <p>Alle Schriftarten und Bilder werden vom eigenen Server geladen. Beim Öffnen der Seite wird keine Verbindung zu Google, YouTube oder anderen Diensten aufgebaut.</p>
+  <p>Alle Schriftarten und Bilder liegen beim selben Hosting-Anbieter wie die Seite selbst (GitHub Pages, siehe oben). Beim Öffnen der Seite wird nur diese Verbindung aufgebaut, keine zu Google, YouTube oder anderen Diensten.</p>
   <h2>Links zu anderen Seiten</h2>
   <p>Links zu YouTube, Netflix, Instagram, TikTok, Strava oder Organisationen sind normale Links. Erst wenn du sie anklickst, verlässt du diese Seite. Dann gilt der Datenschutz des jeweiligen Anbieters.</p>
   <h2>Suche</h2>
@@ -1386,7 +1384,7 @@ section[data-p=sport] .body{background:linear-gradient(180deg,#fff 0,#e9f3f4 360
   <h2>Kontakt per E-Mail</h2>
   <p>Wenn du mir schreibst, nutze ich deine E-Mail-Adresse und deine Nachricht nur, um zu antworten (Art. 6 Abs. 1 lit. f DSGVO). Ich lösche die Nachricht, wenn sie erledigt ist. Das Postfach liegt bei iCloud Mail (Apple).</p>
   <h2>Deine Rechte</h2>
-  <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Schreib dafür einfach eine E-Mail. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, in Hessen beim <a href="https://datenschutz.hessen.de/" target="_blank" rel="noopener">Hessischen Beauftragten für Datenschutz und Informationsfreiheit</a>.</p>
+  <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Schreib dafür einfach eine E-Mail. Du kannst dich außerdem bei jeder Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel an deinem Wohnort. Für diese Seite ist die <a href="https://www.ldi.nrw.de/beschwerde" target="_blank" rel="noopener">Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW)</a> zuständig.</p>
   <p class="fine">Stand: 20.12.2026</p>
 </div></div></section>
 
