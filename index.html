@@ -1511,7 +1511,7 @@ const tiles=[
 ];
 const SUBT={"Wissen": "Fakten mit Quellen", "Alltag": "Vegan leben, ganz praktisch", "Mitmachen": "Gemeinsam etwas bewegen"};$('homeTiles').innerHTML='<div class="boards">'+tiles.map((g,n)=>`<section class="board b${n+1}"><h3>${g[0]}</h3><span class="cnt">${g[1].length} Bereiche</span><p class="sub">${SUBT[g[0]]}</p><ul>${g[1].map(t=>`<li><a class="rl" href="#${t[0]}">${ico(t[1],t[2],t[3])}<span><b>${t[4]}</b><small>${t[5]}</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`).join('')}</ul></section>`).join('')+'</div><div class="marq" aria-hidden="true"><div class="mrow r1">'+'<span>Für Tiere <i></i> Für alle <i></i> Fakten mit Quellen <i></i></span>'.repeat(4)+'</div><div class="mrow r2">'+'<span>Pflanzlich gesagt <i></i> 50 Dossiers <i></i> 84 Einwände <i></i></span>'.repeat(4)+'</div></div>';
 
-const socials=[['Instagram','https://www.instagram.com/finn_schrdr06/'],['TikTok','https://www.tiktok.com/@__fisch_'],['Strava','https://www.strava.com/athletes/198951053']];
+const socials=[['Instagram','https://www.instagram.com/finnimeter/'],['TikTok','https://www.tiktok.com/@finnimeter'],['Strava','https://www.strava.com/athletes/198951053']];
 const soc=socials.map(s=>`<a class="btn alt" href="${s[1]}">${s[0]}</a>`).join('');
 $('socialRow').innerHTML=soc;$('socialRow2').innerHTML=soc;
 
