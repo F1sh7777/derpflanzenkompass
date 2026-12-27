@@ -79,7 +79,7 @@ html.handyauf{overflow:hidden}
 .schirm header{display:flex;align-items:flex-end;justify-content:space-between;flex:none;height:80px;padding:48px 20px 10px;border-bottom:1px solid #3c3c4329;background:#f9f9f9}
 .schirm h2{margin:0;font:600 17px var(--sf);color:#1d1d1f;text-transform:none}
 #fertig{border:0;background:none;color:var(--blau);font:600 17px var(--sf);cursor:pointer;padding:0}
-#vor,#chat{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px}
+#vor,#chat{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px calc(12px + var(--tast,0px))}
 #vor h3{margin:6px 4px 8px;font:600 13px var(--sf);color:#6e6e73}
 #vor p{margin:4px 4px 12px;font-size:15px;color:#6e6e73}
 .vorschlag{display:flex;gap:10px;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid #3c3c4324;background:none;text-align:left;font:400 16px/1.35 var(--sf);color:#1d1d1f;padding:12px 4px;cursor:pointer}
@@ -344,8 +344,8 @@ Q.addEventListener('focus',auf2);Q.addEventListener('click',auf2);
 Q.addEventListener('input',()=>{clearTimeout(tipp);tipp=setTimeout(vorschlaege,180)});
 $('form').addEventListener('submit',ev=>{ev.preventDefault();clearTimeout(tipp);const v=Q.value.trim();if(!v)return;const e=suche(v,'Alle');
  if(!e.leer&&e.treffer.length<=3){Q.value='';Q.blur();C.replaceChildren();e.treffer.forEach(k=>sage(k,e.begriffe));if(ungenau(e))C.append(fehlt(v));C.scrollTop=0}else{vorschlaege();Q.blur()}});
-/* Tastatur am Handy: Handy und Leiste auf den sichtbaren Bereich heben */
-visualViewport?.addEventListener('resize',()=>{const unten=Math.max(0,innerHeight-visualViewport.height-visualViewport.offsetTop);H.style.height=unten?visualViewport.height+'px':''});
+/* Tastatur: das Handy behaelt seine Groesse (die Tastatur liegt darueber), nur die Liste bekommt unten Platz zum Hochscrollen */
+visualViewport?.addEventListener('resize',()=>H.style.setProperty('--tast',Math.max(0,document.documentElement.clientHeight-visualViewport.height)+'px'));
 /* Treffer aus der grossen Suche: spickzettel.html?e=Einwand */
 const E0=new URLSearchParams(location.search).get('e'),K0=E0&&all.find(k=>k.q.startsWith(E0));
 if(K0){auf2();Q.value='';sage(K0,[])}
