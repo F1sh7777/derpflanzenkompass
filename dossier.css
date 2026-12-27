@@ -472,14 +472,6 @@ section[data-p=aufklaerung] .lead,section[data-p=aufklaerung] p{color:#d9dccf}
 .hens{display:grid;grid-template-columns:repeat(7,44px);gap:8px;color:#fbf6ec}
 .hens svg{width:44px;height:44px}
 .hens span{grid-column:1/-1}
-section[data-p=aufklaerung] .facts{gap:0;display:block}
-section[data-p=aufklaerung] .fact{background:none;border:0;border-top:2px solid #ffffff26;border-radius:0;padding:28px 0;display:grid;gap:8px 40px;align-items:baseline}
-@media(min-width:800px){section[data-p=aufklaerung] .fact{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
-section[data-p=aufklaerung] .fact .big{font:800 clamp(56px,9vw,140px)/.9 var(--disp);letter-spacing:-.05em;color:var(--sunY)}
-section[data-p=aufklaerung] .fact:nth-child(2) .big{color:var(--coral)}
-section[data-p=aufklaerung] .fact:nth-child(3) .big{color:#8fd19e}
-section[data-p=aufklaerung] .fact:nth-child(4) .big{color:var(--pink)}
-section[data-p=aufklaerung] .fact p{font-size:clamp(18px,1.6vw,22px);margin:0}
 section[data-p=aufklaerung] .card{background:#ffffff0f;border-color:#ffffff24;color:#f1efe6}
 section[data-p=aufklaerung] .btn{background:#fbf6ec;color:#1b1f1a}
 section[data-p=aufklaerung] .btn.alt{background:transparent;color:#fbf6ec;border-color:#fbf6ec}
