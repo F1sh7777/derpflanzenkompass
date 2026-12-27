@@ -222,7 +222,7 @@ table{border-collapse:collapse;width:100%;background:var(--card);border-radius:1
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:light-dark(#eef4ec,#1f2f25)}
 .tag{display:inline-block;font-size:14px;font-weight:700;border-radius:8px;padding:2px 8px;background:light-dark(#e3f3e8,#1d3a29);color:var(--leaf)}
-.tag.n{background:light-dark(#ececec,#2a2f2c);color:var(--mute)}
+.tag.n,.tag.u{background:light-dark(#ececec,#2a2f2c);color:var(--mute)}
 .tag.o{background:light-dark(#fdeee6,#3b2219);color:var(--acc)}
 .film{position:relative}.film .yr{font-size:15px;color:var(--mute);font-weight:600}.film .warn{align-self:flex-start;font-size:14px;font-weight:700;border-radius:8px;padding:2px 8px;background:light-dark(#fdeee6,#3b2219);color:var(--acc)}
 .soon{border:2px dashed var(--line);background:transparent}.soon .tag{align-self:flex-start}
