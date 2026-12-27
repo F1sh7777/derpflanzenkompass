@@ -34,6 +34,7 @@ dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;
 .ordner:hover,.ordner:focus-visible{transform:translateY(-22px)}
 @keyframes hoch{from{transform:translateY(60vh);opacity:0}}
 @media(prefers-reduced-motion:reduce){.ordner{animation:none;transition:none}html{scroll-snap-type:none}}
+@media(max-width:700px){html{scroll-snap-type:none}.buehne{position:relative;top:0;touch-action:pan-y;-webkit-user-select:none;user-select:none}.snap{display:none}}
 @media(max-height:560px){.weg h1{display:none}.namen{margin-top:8px;height:44px}.namen span{font-size:30px}.hinweis{padding-bottom:6px;min-height:0}}
 </style>
 </head><body>
@@ -50,7 +51,8 @@ const FARBE=[['#a3461f','#fff'],['#1c6e73','#fff'],['#6b3a7a','#fff'],['#8a2f45'
 const $=s=>document.querySelector(s),regal=$('.regal'),weg=$('.weg'),namen=$('.namen'),dlg=$('dialog'),ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches,N=DG.length;
 const el=(tag,cls,html)=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;return e};
 const farbe=(e,i)=>{e.style.setProperty('--c',FARBE[i][0]);e.style.setProperty('--t',FARBE[i][1])};
-const schritt=()=>innerHeight*.55,zu=i=>scrollTo({top:weg.offsetTop-64+i*schritt(),behavior:ruhig?'instant':'smooth'});
+const wisch=matchMedia('(max-width:700px)');let soll=0;
+const schritt=()=>innerHeight*.55,zu=i=>wisch.matches?hin(i):scrollTo({top:weg.offsetTop-64+i*schritt(),behavior:ruhig?'instant':'smooth'});
 const buecher=DG.map((g,i)=>{const b=el('button','buch cond','<span class="f vorn"><i>'+g[1].length+' Dossiers</i><b>'+g[0].replace(/, /g,',<br>')+'</b><em>'+(i+1)+'</em></span><span class="f rueck"><b>'+g[0]+'</b></span><span class="f schnitt"></span>');
  farbe(b,i);b.setAttribute('aria-label',g[0]+', '+g[1].length+' Dossiers');b.onclick=()=>Math.abs(pos-i)<.4?auf(i):zu(i);b.onfocus=()=>{if(b.matches(':focus-visible'))zu(i)};regal.append(b);return b});
 const titel=DG.map(g=>{const s=el('span','cond',g[0]);namen.append(s);return s});
@@ -60,16 +62,23 @@ function auf(i){const g=DG[i];$('#dt').textContent=g[0];const st=$('.stapel');st
  g[1].forEach((d,j)=>{const a=el('a','ordner cond','<span>'+d[0]+'</span>');farbe(a,i);a.href=DATEI[d[1]];a.style.setProperty('--i',j);a.style.setProperty('--x',[0,30,60][j%3]+'%');a.style.filter='brightness('+[1,1.14,.86][j%3]+')';st.append(a)});
  dlg.showModal();dlg.scrollTop=0}
 $('.zu').onclick=()=>dlg.close();
-const mass=()=>{const h=$('.buehne').offsetHeight;weg.style.height=h+(N-1)*schritt()+'px';[...weg.querySelectorAll('.snap')].forEach((s,i)=>s.style.top=i*schritt()+'px');
+const mass=()=>{const h=$('.buehne').offsetHeight;weg.style.height=wisch.matches?'':h+(N-1)*schritt()+'px';[...weg.querySelectorAll('.snap')].forEach((s,i)=>s.style.top=i*schritt()+'px');
  /* Namen oben: Abstand nach echter Breite */ let x=0;lage=titel.map((t,i)=>{const w=t.offsetWidth;const m=x+w/2;x+=w+36;return m});zeichne()};
 function zeichne(){const w=buecher[0].offsetWidth,d=w*.25,a=Math.floor(pos),r=pos-a,fokus=lage[a]+((lage[a+1]??lage[a])-lage[a])*r;
  buecher.forEach((b,i)=>{const q=i-pos,s=Math.sign(q),n=Math.min(1,Math.abs(q)),x=s*(n*(w*.5+d*.9)+Math.max(0,Math.abs(q)-1)*(d+10));
   b.style.transform='translateX('+x+'px) translateZ('+(1-n)*60+'px) rotateY('+(n*90-(1-n)*22)+'deg)';b.style.zIndex=20-Math.round(Math.abs(q));b.firstChild.style.visibility=n>.98?"hidden":""});
  titel.forEach((t,i)=>{t.style.transform='translateX('+(lage[i]-fokus-t.offsetWidth/2)+'px)';t.style.opacity=Math.max(.25,1-Math.abs(i-pos)*.75)});
- const m=Math.round(pos);if(m!==mitte){mitte=m;$('.buehne').style.background='radial-gradient(120% 80% at 50% 60%,'+FARBE[m][0]+'66,#fff 70%)';$('.hinweis').textContent=DG[m][0]+': antippen zum Öffnen'}}
-let f=0,alt=0;const ziel=()=>Math.max(0,Math.min(N-1,(scrollY-weg.offsetTop+64)/schritt()));
+ const m=Math.round(pos);if(m!==mitte){mitte=m;$('.buehne').style.background='radial-gradient(120% 80% at 50% 60%,'+FARBE[m][0]+'66,#fff 70%)';$('.hinweis').textContent=DG[m][0]+(wisch.matches?': wischen oder antippen':': antippen zum Öffnen')}}
+let f=0,alt=0;const rand=v=>Math.max(0,Math.min(N-1,v)),ziel=()=>wisch.matches?soll:rand((scrollY-weg.offsetTop+64)/schritt());
 const lauf=t=>{const dt=alt?Math.min(50,t-alt):16;alt=t;pos+=(ziel()-pos)*(ruhig?1:1-Math.exp(-dt/90));if(Math.abs(ziel()-pos)<.002)pos=ziel();zeichne();if(pos!==ziel())f=requestAnimationFrame(lauf);else{f=0;alt=0}};
 addEventListener('scroll',()=>{if(!f)f=requestAnimationFrame(lauf)},{passive:true});addEventListener('resize',mass);
+const start=()=>{if(!f)f=requestAnimationFrame(lauf)},hin=i=>{soll=rand(i);start()};
+let zug=null,geschoben=false;
+$('.buehne').addEventListener('pointerdown',e=>{geschoben=false;if(wisch.matches&&e.isPrimary)zug={x:e.clientX,p:pos,v:0,lx:e.clientX,t:e.timeStamp}});
+addEventListener('pointermove',e=>{if(!zug)return;const dx=e.clientX-zug.x;if(Math.abs(dx)<8&&!geschoben)return;geschoben=true;zug.v=(e.clientX-zug.lx)/Math.max(1,e.timeStamp-zug.t);zug.lx=e.clientX;zug.t=e.timeStamp;pos=soll=rand(zug.p-dx/130);zeichne()});
+const los=()=>{if(!zug)return;if(geschoben)hin(Math.round(pos-Math.max(-1,Math.min(1,zug.v*.8))));zug=null};
+addEventListener('pointerup',los);addEventListener('pointercancel',los);
+$('.buehne').addEventListener('click',e=>{if(geschoben){e.stopPropagation();e.preventDefault();geschoben=false}},true);
 document.fonts.ready.then(mass);mass();
 </script>
 <footer class="f3"><div class="fl"><div><b>Pflanzenkompass</b><p>Orientierung, Aufklärung und Unterstützung für alle, die Tiere schützen wollen.</p></div><div><b>Wissen</b><a href="dossiers.html">Alle Dossiers</a><a href="spickzettel.html">Spickzettel</a></div><div><b>Alltag</b><a href="index.html#faq">Erste Schritte</a><a href="alltag.html">Alltag</a><a href="alltag.html#mikroaktivismus">Mikroaktivismus</a></div><div><b>Projekt</b><a href="ueber-mich.html">Über mich</a></div><div><b>Rechtliches</b><a href="index.html#impressum">Impressum</a><a href="index.html#datenschutz">Datenschutz</a><a href="index.html#haftung">Haftungsausschluss</a></div></div><p class="fine">Keine medizinische Beratung. Recherche: Zu jeder Zahl gibt es einen Link zur Originalquelle, am liebsten von Behörden, Fachgesellschaften und Übersichtsarbeiten. Fremdsprachige Studien sind sinngemäß übersetzt. Fehler gefunden? Schreib mir an <a href="mailto:pflanzenkompass@icloud.com">pflanzenkompass@icloud.com</a>.</p><p class="wm" aria-hidden="true">Pflanzen<span>kompass</span></p></footer></body></html>
