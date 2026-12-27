@@ -685,7 +685,7 @@ main details.more{border:0}
 main section[data-p] .mk3 h2,.mk3 h2{all:unset;display:flex;align-items:center;gap:8px;font:inherit;letter-spacing:inherit;text-transform:inherit}main section[data-p] .mk3 h2::before,.mk3 h2::before{content:'';position:static;width:9px;height:9px;background:var(--main)}.mk3 em{font-style:normal}
 .mk3::after{content:'+';position:absolute;left:50%;bottom:-.62em;transform:translateX(-50%);background:inherit;padding:0 6px;font-weight:400;font-size:16px;color:var(--mute)}
 .sec3{padding:clamp(80px,11vw,160px) var(--pad3) 0;background:#fff}
-.state3{font:800 clamp(30px,4.6vw,72px)/1.02 Archivo,sans-serif;font-stretch:80%;letter-spacing:-.02em;text-align:right;max-width:1200px;margin:0 0 0 auto}
+.state3{font:800 clamp(30px,4.6vw,72px)/1.02 Archivo,sans-serif;font-stretch:80%;letter-spacing:-.02em;text-align:center;max-width:1200px;margin:0 auto}
 .state3 em{font-style:normal;background:linear-gradient(transparent 60%,var(--lime) 60% 92%,transparent 92%)}
 .area3{margin-top:clamp(70px,9vw,140px)}
 .rows3{list-style:none;margin:0;padding:0}
@@ -742,7 +742,7 @@ footer.f3{padding:clamp(60px,8vw,110px) var(--pad3) 0;overflow:hidden;background
 .skip3{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;text-decoration:none}.skip3:focus{top:10px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv3{opacity:1;transform:none}
  .hero3,.mask3{height:auto}.hstage3,.mstage3{position:relative;height:auto;min-height:0;margin-top:0}.hword3{position:relative;inset:auto;padding:40px 0 20px;top:0}.hpic3{position:relative;left:auto;top:auto;transform:none;width:auto!important;height:62vh!important;margin:0 var(--pad3);--o:1}.hside3,.hcount3{position:static;margin:20px var(--pad3)}
- .mword3{display:none}.mfull3{opacity:1}.notes3{position:relative;display:flex;flex-wrap:wrap;gap:16px;padding:100px var(--pad3)}.note3{position:relative;transform:none!important;left:auto!important;top:auto!important}}
+ .mword3{position:relative!important;inset:auto!important;margin:0;padding:80px var(--pad3) 0;font-size:11vw!important;text-align:center;transform:none!important;opacity:1!important;z-index:2;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff;text-shadow:0 2px 18px #000a}.mfull3{opacity:1}.notes3{position:relative;display:flex;flex-wrap:wrap;gap:16px;padding:100px var(--pad3)}.note3{position:relative;transform:none!important;left:auto!important;top:auto!important}}
 /* Filme als Typo-Karten + Aufklärung ohne Zeichnungen (13.12. 23:40) */
 .ban[data-k=aufklaerung] .art{display:none}
 .pn3{gap:20px 64px!important;align-items:flex-start!important}
