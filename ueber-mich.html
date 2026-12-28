@@ -237,5 +237,5 @@ const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(reduce)
 document.querySelectorAll('video').forEach(v=>vo.observe(v));
 </script>
 <script>(()=>{const n=document.querySelector('header.nav');if(!n)return;let y=scrollY,t=0;addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const c=scrollY,d=c-y;if(Math.abs(d)>6){n.classList.toggle('hide',d>0&&c>120);y=c}})},{passive:true})})()</script>
-</body>
+<script src="menue.js" defer></script></body>
 </html>
