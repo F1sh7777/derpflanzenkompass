@@ -62,7 +62,7 @@ document.body.insertAdjacentHTML('beforeend',`<div class="pk-oben"><a href="${zu
 <div class="pkm-feld" role="navigation" aria-label="Seiten"><p class="pkm-mitte" aria-hidden="true">Pflanzen<span>kompass</span></p>
 ${ding(0,'Erste Schritte',zu('faq'),50,15,27,12,'<div class="pk-komp"><img src="bilder/weg-kompass.webp" alt="" loading="lazy"><b>Erste Schritte</b></div>')}
 ${ding(1,'Dossiers','dossiers.html',18,27,75,20,'<div class="pk-buch"><b>Dossiers</b><small>50 Themen mit Quellen</small></div>')}
-${ding(2,'Aufklärung',zu('aufklaerung'),82,26,27,31,'<div class="pk-auge"><img src="bilder/iris.jpg" alt="" loading="lazy"><b>Aufklärung</b></div>')}
+${ding(2,'Aufklärung','aufklaerung.html',82,26,27,31,'<div class="pk-auge"><img src="bilder/iris.jpg" alt="" loading="lazy"><b>Aufklärung</b></div>')}
 ${ding(3,'Spickzettel','spickzettel.html',19,75,72,69,'<div class="pk-akte"><span></span><b>Spickzettel</b></div>')}
 ${ding(4,'Alltag','alltag.html',50,83,26,82,'<div class="pk-dose2"><img src="bilder/alltag/dose.webp" alt="" loading="lazy"><b>Alltag</b></div>')}
 ${ding(5,'Siegel','siegel.html',81,75,74,88,'<div class="pk-siegel"><svg viewBox="0 0 200 200"><polygon points="'+zacken+'" fill="#c6e36b"/><circle cx="100" cy="100" r="78" fill="none" stroke="#173d2b" stroke-width="3"/><circle cx="100" cy="100" r="55" fill="#173d2b"/><path id="pk-rd" d="M100 34a66 66 0 1 1-.1 0" fill="none"/><text font-family="Figtree,sans-serif" font-weight="800" font-size="13" letter-spacing="1.5" fill="#173d2b"><textPath href="#pk-rd">VEGAN · TIERWOHL · TIERVERSUCHE ·</textPath></text><text x="100" y="109" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="27" fill="#fff">SIEGEL</text></svg></div>')}
@@ -79,4 +79,18 @@ addEventListener('pageshow',()=>setze(false));
 const oben=document.querySelectorAll('.groups3 a');
 const jetzt=()=>oben.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')===location.hash));
 addEventListener('hashchange',()=>{setze(false);jetzt()});jetzt();
+// Leiste oben wie auf der Startseite (nur dort steht sie schon im HTML)
+if(!start&&!document.querySelector('.groups3')){
+const hier=location.pathname.split('/').pop(),ziel=[['Dossiers','dossiers.html'],['Spickzettel','spickzettel.html'],['Aufklärung','aufklaerung.html'],['Erste Schritte','index.html#faq'],['Alltag','alltag.html'],['Siegel','siegel.html']];
+const nav=document.createElement('div');nav.className='pk-leiste';nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Bereiche');
+nav.innerHTML=ziel.map(([t,h])=>'<a href="'+h+'"'+(h===hier||(h==='dossiers.html'&&hier.startsWith('dossier-'))?' aria-current="page"':'')+'>'+t+'</a>').join('');
+const st=document.createElement('style');st.textContent='.pk-leiste{position:fixed;top:9px;left:50%;transform:translateX(-50%);z-index:69;display:flex;gap:clamp(14px,2.2vw,40px);white-space:nowrap;font:800 13px/1 Figtree,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em}.pk-leiste a{display:flex;align-items:center;gap:7px;height:44px;color:#2b2f2c;text-decoration:none}.pk-leiste a:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;transform:scale(0);transition:transform .3s}.pk-leiste a:hover:before,.pk-leiste a[aria-current]:before{transform:scale(1)}@media(max-width:1020px){.pk-leiste{display:none}}@media print{.pk-leiste{display:none}}';
+document.head.append(st);document.body.append(nav)}
 })();
+
+/* KI-Hinweis beim ersten Sehen (KI-Verordnung Art. 50) auf den Seiten mit erzeugten Bildern. */
+if(/\/(alltag|spickzettel|siegel|dossiers)\.html$/.test(location.pathname)){
+const p=document.createElement('p');p.textContent='Bilder auf dieser Seite sind teils mit KI erzeugt.';
+p.style.cssText='position:fixed;left:10px;bottom:10px;z-index:60;margin:0;padding:6px 10px;border-radius:999px;background:#000b;color:#fff;font:600 12px/1.3 Figtree,system-ui,sans-serif;pointer-events:none';
+document.body.append(p);addEventListener('scroll',()=>p.hidden=scrollY>innerHeight,{passive:true});
+}

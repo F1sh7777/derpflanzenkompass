@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aufklärung: Was hinter Fleisch und Milch steckt · Pflanzenkompass</title>
+<meta name="description" content="Zahlen mit Quellen zu Tieren, Klima, Fläche und Gesundheit, dazu fünf Filme und Dokus zum Einstieg."><!--seo--><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="canonical" href="https://derpflanzenkompass.de/aufklaerung.html"><meta property="og:type" content="article"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Pflanzenkompass"><meta property="og:title" content="Aufklärung: Was hinter Fleisch und Milch steckt · Pflanzenkompass"><meta property="og:description" content="Zahlen mit Quellen zu Tieren, Klima, Fläche und Gesundheit, dazu fünf Filme und Dokus zum Einstieg."><meta property="og:url" content="https://derpflanzenkompass.de/aufklaerung.html"><meta property="og:image" content="https://derpflanzenkompass.de/bilder/og-kompass.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ein Kompass, dessen Nadel ein grüner Zweig ist, darunter der Schriftzug Pflanzenkompass"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Aufklärung: Was hinter Fleisch und Milch steckt · Pflanzenkompass"><meta name="twitter:description" content="Zahlen mit Quellen zu Tieren, Klima, Fläche und Gesundheit, dazu fünf Filme und Dokus zum Einstieg."><meta name="twitter:image" content="https://derpflanzenkompass.de/bilder/og-kompass.jpg"><!--/seo-->
+<meta name="theme-color" content="#163d2a">
+<link rel="stylesheet" href="dossier.css"><style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-var-latin.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-600-latin.woff2) format("woff2")}
+html,html body{overflow-x:clip;background:#000}
+#aks{--kopf:64px;display:block;background:#000;color:#fff;font:600 17px/1.5 Figtree,system-ui,sans-serif;margin:0;padding:0;max-width:none}
+#aks a{color:#ffd27a}
+#aks h1,#aks h2,#aks p{color:#fff}
+/* ---------- Einstieg (freigegebenes Muster) ---------- */
+#aks .ak{position:relative;height:430vh}
+#aks .ak-b{position:sticky;top:var(--kopf);height:calc(100vh - var(--kopf));height:calc(100svh - var(--kopf));overflow:hidden;background:#000}
+#aks .auge{position:absolute;max-width:none;opacity:0;will-change:transform,opacity}
+#aks .teller{position:absolute;inset:0;background:#171717}
+#aks .teller canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;will-change:transform;cursor:crosshair}
+#aks .ak.fest canvas{touch-action:none}
+#aks h1{position:absolute;left:0;right:0;top:clamp(20px,5vh,56px);margin:0;text-align:center;font:900 clamp(34px,6vw,76px)/1 Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;letter-spacing:0;pointer-events:none;text-shadow:0 2px 18px #000a}
+#aks h1 span{display:block;margin-top:8px;color:#c6e36b;font:600 clamp(16px,2vw,22px)/1.3 Figtree,sans-serif;text-transform:none}
+#aks .unten{position:absolute;left:0;right:0;bottom:clamp(20px,5vh,44px);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;text-align:center;padding:0 16px;text-shadow:0 2px 12px #000}
+#aks .unten button{pointer-events:auto;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#c6e36b;color:#14170f;font:600 17px Figtree,sans-serif;cursor:pointer;display:none}
+@media(pointer:coarse){#aks .unten button{display:block}#aks .maus{display:none}}
+@media(pointer:fine){#aks .finger{display:none}}
+#aks .ki{position:absolute;right:12px;bottom:10px;margin:0;font-size:12px;color:#ffffffa6;text-shadow:0 1px 4px #000;z-index:3}
+#aks .ak-satz{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0 6vw;text-align:center;pointer-events:none;font:900 clamp(34px,6.4vw,92px)/1.04 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.01em;text-shadow:0 2px 30px #000,0 0 8px #000;opacity:0}
+#aks .ak-satz span{display:block;max-width:15em}
+#aks .ak-satz i{font-style:normal;opacity:.14}
+#aks .ak-satz i.v{color:#c6e36b}
+#aks .ak figure{display:none}
+#aks .ak.still{height:auto}
+#aks .ak.still .ak-b{position:static;height:auto;overflow:visible;text-align:center;padding-bottom:40px}
+#aks .ak.still .teller,#aks .ak.still .unten,#aks .ak.still .auge{display:none}
+#aks .ak.still h1,#aks .ak.still .ak-satz,#aks .ak.still .ki{position:static;opacity:1}
+#aks .ak.still h1{padding:40px 16px 0}#aks .ak.still .ak-satz{padding:60px 6vw}#aks .ak.still .ak-satz i{opacity:1}
+#aks .ak.still figure{display:block;margin:24px 0 0}#aks .ak.still figure img{display:block;width:100%;max-width:960px;height:auto;margin:0 auto}
+#aks .ak.still figcaption{padding:6px 16px 0;color:#bbb;font-size:15px}
+/* ---------- Szenen: ohne .bew alles untereinander, mit .bew steht die Buehne beim Scrollen ---------- */
+#aks .sz{position:relative}
+#aks .bn{position:relative;min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:64px 20px;text-align:center;overflow:hidden;isolation:isolate;text-shadow:0 2px 14px #000,0 0 4px #000}
+#aks .bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;z-index:-3}
+#aks .sz::after,#aks .kinoteil::after{content:none}
+#aks .dunkel{position:absolute;inset:0;z-index:-2;background:#0000007a}
+#aks .big{font:900 clamp(84px,17vw,240px)/.9 Archivo,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:0;color:#ffd27a}
+#aks .satz{font:700 clamp(21px,2.6vw,34px)/1.25 Archivo,sans-serif;max-width:28ch;margin:0}
+#aks .klein{font-size:15px;margin:0;color:#dfe3d8;max-width:44ch}
+#aks .say{font:900 clamp(32px,5.4vw,80px)/1.04 Archivo,sans-serif;font-stretch:108%;letter-spacing:-.02em;max-width:17ch;margin:0}
+#aks .say i{font-style:normal}
+#aks .bew .say i{opacity:.16}
+#aks .tnum{font:900 clamp(60px,13vw,200px)/.9 Archivo,sans-serif;letter-spacing:-.04em;color:#ff7a5c;font-variant-numeric:tabular-nums}
+#aks .tcap{font:800 clamp(20px,2.4vw,32px)/1.2 Archivo,sans-serif;max-width:28ch;margin:0}
+#aks .block{display:flex;flex-direction:column;align-items:center;gap:14px}
+#aks .bew{height:260vh}
+#aks .folgt{margin-top:calc(var(--kopf) - 100vh);margin-top:calc(var(--kopf) - 100svh)}
+#aks .bew .bn,#aks .ak-b{background-color:#000}
+#aks .diabetes .bn::before,#aks .leinwand::after{content:"";position:absolute;left:0;right:0;height:28%;pointer-events:none}
+#aks .diabetes .bn::before{bottom:0;z-index:-1;background:linear-gradient(#05050500,#050505)}
+#aks .leinwand::after{top:0;background:linear-gradient(#050505,#05050500)}
+#aks .bew .bn{position:sticky;top:var(--kopf);height:calc(100vh - var(--kopf));height:calc(100svh - var(--kopf));min-height:0;padding:16px 20px}
+#aks .stapel{display:flex;flex-direction:column;align-items:center;gap:32px}
+#aks .bew .stapel{position:relative;display:grid;justify-items:center;align-items:center}
+#aks .bew .stapel>*{grid-area:1/1}
+/* Stall */
+#aks .stall .bg{transform:scale(calc(1 + var(--p,0)*.3));transform-origin:50% 55%}
+/* Augen */
+#aks .augen .bg{object-position:50% 40%}
+#aks .augen canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#aks .augen .nah{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:0;pointer-events:none;filter:saturate(.3) brightness(.75);-webkit-mask:radial-gradient(closest-side,#000 30%,#0000 92%);mask:radial-gradient(closest-side,#000 30%,#0000 92%)}
+#aks .augen .big,#aks .augen .satz,#aks .augen .klein{text-shadow:0 2px 6px #000,0 0 18px #000,0 0 36px #000}
+#aks .augen .block{padding:18px 22px;background:radial-gradient(closest-side,#000d 40%,#0009 70%,#0000)}
+/* Teller */
+#aks .klima .bn{justify-content:flex-start;background:#0b0b0b}
+#aks .klima .big{color:#ff8a6b}
+#aks .tisch{position:relative;width:min(100%,1100px);aspect-ratio:16/9;flex:none;margin-top:auto}
+#aks .tisch img,#aks .tisch canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#aks .tisch img{-webkit-mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 26%,#000 86%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 26%,#000 86%,#0000);mask-composite:intersect}
+#aks .tisch canvas{pointer-events:none}
+#aks .tisch span{position:absolute;z-index:1;bottom:9%;translate:-50%;font-weight:700;white-space:nowrap}
+#aks .klima .bn>a{margin-bottom:12px}
+@media(max-aspect-ratio:1/1){#aks .tisch{width:116vw;margin-bottom:6vh}}
+@media(min-aspect-ratio:1/1){#aks .bew .tisch{width:min(100vw,calc((100svh - var(--kopf))*1.5));margin-top:auto;position:absolute;left:50%;translate:-50%;bottom:0;z-index:-1}}
+/* Flaeche */
+#aks .land .big{color:#a6ecb5}
+#aks .wald{position:absolute;inset:0;z-index:-3;clip-path:inset(0 calc(100% - var(--f,76%)) 0 0)}
+#aks .wald img{z-index:0}
+#aks .land .grenze{position:absolute;top:0;bottom:0;left:var(--f,76%);width:3px;margin-left:-2px;background:#c6e36b;z-index:-2;box-shadow:0 0 18px #c6e36b}
+#aks .land .dunkel{background:radial-gradient(70% 55% at 50% 50%,#000000b3,#00000026)}
+/* Kueche */
+#aks .diabetes .big{color:#ff9fce}
+#aks .diabetes .bg{object-position:72% 50%;transform:scale(calc(1.12 - var(--p,0)*.12))}
+/* Kino */
+#aks .kinoteil{position:relative;background:#050505;isolation:isolate}
+#aks .leinwand{position:sticky;top:var(--kopf);height:calc(100vh - var(--kopf));height:calc(100svh - var(--kopf));margin-bottom:calc(var(--kopf) - 100vh);margin-bottom:calc(var(--kopf) - 100svh);z-index:-1}
+#aks .leinwand img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;opacity:.62}
+#aks .programm{max-width:1100px;margin:0 auto;padding:clamp(56px,10vh,120px) 20px 72px;text-shadow:0 2px 10px #000}
+#aks .programm h2{font:900 clamp(34px,5vw,64px)/1.05 Archivo,sans-serif;margin:0 0 8px;text-align:center}
+#aks .programm>p{text-align:center;margin:0 auto 32px;max-width:52ch}
+#aks .filme{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+#aks .film{display:flex;flex-direction:column;gap:6px;min-height:190px;padding:20px;border-radius:14px;border:1px solid #ffffff38;background:#0c0c0fd9;color:#fff;text-decoration:none;text-shadow:none;transition:transform .25s,border-color .25s}
+#aks a.film{color:#fff}
+#aks .film:hover,#aks .film:focus-visible{transform:translateY(-6px);border-color:#ffd27a}
+#aks .film .y{font-size:13px;color:#aab4bf}
+#aks .film .t{font:800 26px/1.1 Archivo,sans-serif}
+#aks .film .tg{font-size:15px;color:#d9dccf}
+#aks .film .warn{color:#fff;align-self:flex-start;font-size:13px;padding:2px 10px;border-radius:99px;background:#7a1f2e}
+#aks .film .go{margin-top:auto;color:#ffd27a}
+#aks .ticket{position:relative;border:2px dashed #7a5a1e;background:#f3d99b;color:#2a1f08;-webkit-mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+#aks .ticket p{color:#2a1f08;margin:0}
+#aks .ticket .go{color:#2a1f08;text-decoration:underline}
+#aks .kinoteil .stand{font-size:14px;color:#aab4bf;margin:28px auto 0}
+#aks .kinobild{position:absolute;right:12px;bottom:10px;margin:0;font-size:12px;color:#ffffffa6}
+#aks .an-rein .film{opacity:0;translate:0 60px;transition:opacity .5s,translate .6s cubic-bezier(.2,.7,.2,1),transform .25s}
+#aks .an-rein .film.da{opacity:1;translate:0}
+/* Morgen */
+#aks .appell .dunkel{background:linear-gradient(#000000a6,#00000059 55%,#0000001a)}
+#aks .appell .bn{justify-content:flex-start;padding-top:8vh}
+#aks .appell .bg{object-position:50% 70%}
+#aks .appell.bew .bg{filter:brightness(calc(.18 + var(--p,0)*1.6))}
+#aks .appell h2{font:900 clamp(38px,6vw,84px)/1.02 Archivo,sans-serif;margin:0}
+#aks .appell .lead{font-size:clamp(18px,2vw,23px);max-width:46ch;margin:0}
+#aks .knoepfe{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#aks .knoepfe a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#c6e36b;color:#14170f;text-decoration:none;text-shadow:none;border:2px solid #c6e36b}
+#aks .knoepfe a+a{background:#0008;color:#fff;border-color:#fff}
+#aks .bew .big{font-size:clamp(52px,min(17vw,19svh),240px)}
+@media(min-aspect-ratio:1/1){#aks .klima.bew .bn{gap:min(16px,1.4svh)}#aks .klima.bew .big{font-size:clamp(52px,min(17vw,15svh),200px)}#aks .klima.bew .satz{max-width:44ch;font-size:clamp(18px,min(2.6vw,3.6svh),34px)}#aks .klima.bew .klein{max-width:80ch}}
+@media(max-aspect-ratio:1/1) and (max-height:700px){#aks .klima.bew .bn{gap:8px;padding-top:8px}#aks .klima.bew .satz{font-size:19px}#aks .klima.bew .klein{font-size:13px}#aks .klima.bew .tisch{width:100vw;margin-bottom:0}}
+#aks .quelle{margin:0;padding:20px;text-align:center;font-size:13px;color:#aab4bf}
+</style>
+</head><body>
+<a class="skip3" href="#inhalt">Zum Inhalt springen</a><header class="top"><div class="in"><div class="lft3"><a class="ava3" href="ueber-mich.html" title="Über mich"><img src="bilder/ich/avatar.jpg" alt="Über mich" width="40" height="40"></a><a class="logo" href="index.html#start"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1e8a5f"/><path d="M20 6c7 6 7 22 0 28-7-6-7-22 0-28z" fill="#c6e36b"/><path d="M20 10v20" stroke="#1e8a5f" stroke-width="1.6" stroke-linecap="round"/></svg>Pflanzenkompass</a></div><a class="back home3b" href="index.html#start">⌂ Start</a></div></header>
+<main id="inhalt" style="max-width:none;margin:0;padding:0">
+<div id="aks">
+<section class="ak still">
+ <div class="ak-b">
+  <img class="auge" src="bilder/aufklaerung/auge.webp" alt="">
+  <div class="teller"><canvas role="img" aria-label="Ein Brathähnchen auf einem Teller. Darunter wird ein totes Masthuhn sichtbar."></canvas></div>
+  <h1>Aufklärung<span>Schau unter den Braten.</span></h1>
+  <div class="unten"><span class="maus">Fahr mit der Maus darüber</span><span class="finger">Tippen zum Festhalten, dann freiwischen</span><button type="button">Festhalten</button></div>
+  <figure><img src="bilder/aufklaerung/braten.webp" alt="Brathähnchen auf einem Teller" loading="lazy" width="1344" height="756"><figcaption>Was auf dem Teller liegt</figcaption></figure>
+  <figure><img src="bilder/aufklaerung/huhn.webp" alt="Totes Masthuhn auf demselben Teller" loading="lazy" width="1344" height="756"><figcaption>Wer es war</figcaption></figure>
+  <p class="ak-satz"><span>Mit dem veganen Auge liegt nie nur ein Stück Fleisch vor dir.</span></p>
+  <p class="ki">Die Fotos auf dieser Seite sind KI-Bilder, außer der Iris.</p>
+ </div>
+</section>
+
+<section class="sz stall">
+ <div class="bn">
+  <img class="bg" src="bilder/aufklaerung/stall.webp" alt="" loading="lazy"><div class="dunkel"></div>
+  <div class="stapel">
+   <p class="say">Die meisten Menschen lieben Tiere. Sie wissen nur nicht, was hinter ihrem Essen steckt.</p>
+   <div class="block zahl">
+    <div class="tnum" id="tnum">0</div>
+    <p class="tcap">Landtiere wurden weltweit für Nahrung getötet, seit du diese Seite geöffnet hast.</p>
+    <p class="klein">Durchschnitt ca. 2.800 pro Sekunde, 87,9 Mrd. im Jahr 2024 (Faunalytics 2026).</p>
+    <a href="dossier-zahlen.html">Dossier Interessante Zahlen →</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sz augen">
+ <div class="bn">
+  <img class="bg" src="bilder/aufklaerung/transporter.webp" alt="" loading="lazy"><div class="dunkel"></div>
+  <canvas aria-hidden="true"></canvas>
+  <img class="nah" src="bilder/aufklaerung/tierauge.webp" alt="" loading="lazy">
+  <div class="stapel">
+   <p class="say">Vier Zahlen genügen für einen ersten Eindruck.</p>
+   <div class="block zahl">
+    <div class="big">88 Mrd.</div>
+    <p class="satz">Landtiere werden jedes Jahr weltweit geschlachtet.</p>
+    <p class="klein">Ein Punkt steht für 10 Millionen Tiere.</p>
+    <a href="dossier-zahlen.html">Dossier Interessante Zahlen →</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sz klima">
+ <div class="bn">
+  <div class="big">4×</div>
+  <p class="satz">so viele Treibhausgase entstehen durch Essen mit viel Fleisch wie durch veganes Essen.</p>
+  <p class="klein">„Viel“ heißt ab 100 g Fleisch am Tag. Oxford 2023, 55.000 Personen.</p>
+  <a href="dossier-nachhaltigkeit.html">Dossier Nachhaltigkeit →</a>
+  <div class="tisch">
+   <img src="bilder/aufklaerung/teller.webp" alt="Links ein veganes Gericht, rechts ein Teller mit vier Steaks" loading="lazy">
+   <canvas aria-hidden="true"></canvas>
+   <span style="left:27%">vegan</span><span style="left:73%">viel Fleisch</span>
+  </div>
+ </div>
+</section>
+
+<section class="sz land">
+ <div class="bn">
+  <img class="bg" src="bilder/aufklaerung/felder.webp" alt="Äcker und Weiden von oben" loading="lazy">
+  <div class="wald"><img class="bg" src="bilder/aufklaerung/wald.webp" alt="Dieselbe Fläche, wieder zugewachsen" loading="lazy"></div>
+  <div class="grenze"></div><div class="dunkel"></div>
+  <div class="big">−76 %</div>
+  <p class="satz">So viel weniger Agrarfläche bräuchte die Welt ohne Tierprodukte.</p>
+  <p class="klein">Das Bild steht für die heutige Agrarfläche. Der zugewachsene Teil würde frei.</p>
+  <a href="dossier-ethik.html">Dossier Ethik →</a>
+ </div>
+</section>
+
+<section class="sz diabetes">
+ <div class="bn">
+  <img class="bg" src="bilder/aufklaerung/kueche.webp" alt="" loading="lazy"><div class="dunkel"></div>
+  <div class="big">−23 %</div>
+  <p class="satz">Weniger Risiko für Typ-2-Diabetes bei überwiegend pflanzlicher Ernährung.</p>
+  <p class="klein">Harvard-Metaanalyse, über 300.000 Menschen.</p>
+  <a href="dossier-krankheiten.html">Dossier Krankheiten und Lebensphasen →</a>
+ </div>
+</section>
+
+<section class="kinoteil">
+ <div class="leinwand"><img src="bilder/aufklaerung/kino.webp" alt="" loading="lazy"></div>
+ <div class="programm">
+  <h2>Filme und Dokus</h2>
+  <p>Fünf Filme zum Einstieg. Dominion und Earthlings zeigen sehr belastende Szenen.</p>
+  <div class="filme">
+   <a class="film" href="https://www.youtube.com/watch?v=V7DrljVAaYk" target="_blank" rel="noopener"><span class="y">2018</span><b class="t">Dominion</b><span class="tg">Ställe · Schlachthöfe · versteckte Kameras</span><span class="warn">Belastende Bilder</span><span class="go">Ansehen: YouTube, Deutsch <span aria-hidden="true">→</span></span></a>
+   <a class="film" href="https://www.youtube.com/watch?v=3XrY2TP0ZyU" target="_blank" rel="noopener"><span class="y">2005</span><b class="t">Earthlings</b><span class="tg">Essen · Kleidung · Unterhaltung · Forschung</span><span class="warn">Belastende Bilder</span><span class="go">Ansehen: YouTube, Englisch <span aria-hidden="true">→</span></span></a>
+   <a class="film" href="https://www.youtube.com/watch?v=LaPge01NQTQ" target="_blank" rel="noopener"><span class="y">2021</span><b class="t">Eating Our Way to Extinction</b><span class="tg">Regenwald · Meere · Klima</span><span class="go">Ansehen: YouTube, Englisch <span aria-hidden="true">→</span></span></a>
+   <a class="film" href="https://www.netflix.com/title/81014008" target="_blank" rel="noopener"><span class="y">2021</span><b class="t">Seaspiracy</b><span class="tg">Fischerei · Beifang · Plastik</span><span class="go">Ansehen: Netflix <span aria-hidden="true">→</span></span></a>
+   <a class="film" href="https://www.netflix.com/title/81133260" target="_blank" rel="noopener"><span class="y">2024</span><b class="t">Du bist, was du isst</b><span class="tg">Zwillinge · Stanford-Studie · 8 Wochen</span><span class="go">Ansehen: Netflix, Serie <span aria-hidden="true">→</span></span></a>
+   <div class="film ticket"><b class="t">Dein Tipp fehlt?</b><p>Guter Film, Buch oder Kanal? Schick ihn mir.</p><a class="go" href="mailto:pflanzenkompass@icloud.com?subject=Tipp%20f%C3%BCr%20die%20Liste">Vorschlag per E-Mail schicken →</a></div>
+  </div>
+  <p class="stand">Stand 13.12.2026. Ob ein Film bei Netflix verfügbar ist, kann sich ändern.</p>
+ </div>
+</section>
+
+<section class="sz appell">
+ <div class="bn">
+  <img class="bg" src="bilder/aufklaerung/morgen.webp" alt="" loading="lazy"><div class="dunkel"></div>
+  <h2>Mein Appell</h2>
+  <p class="lead">Du musst nicht perfekt sein. Fang mit einer Mahlzeit an, dann mit einem Tag. Jede Entscheidung für pflanzliches Essen bedeutet weniger Leid, weniger Treibhausgase und weniger Fläche.</p>
+  <div class="knoepfe"><a href="index.html#faq">So gelingt der Einstieg</a><a href="dossiers.html">Alle Dossiers</a></div>
+ </div>
+</section>
+<p class="quelle">Alle anderen Fotos sind mit KI erzeugt. Iris-Foto: <a href="https://commons.wikimedia.org/wiki/File:Iris_of_human_male.jpg">Osmo Lundell, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>, zugeschnitten.</p>
+</div>
+</main>
+<script>
+/* Einstieg: Muster mit Teller, Huhn und Auge */
+(()=>{
+const wurzel=document.getElementById('aks');
+const kopfhoehe=()=>{const h=document.querySelector('header'),s=h&&getComputedStyle(h).position;
+ const px=h&&(s==='sticky'||s==='fixed')?h.offsetHeight:0;wurzel.style.setProperty('--kopf',px+'px');return px};
+let KOPF=kopfhoehe();addEventListener('resize',()=>KOPF=kopfhoehe());
+const ak=document.querySelector('#aks .ak'),st=ak.querySelector('.ak-b'),tel=ak.querySelector('.teller'),cv=ak.querySelector('canvas'),auge=ak.querySelector('.auge'),
+ satz=ak.querySelector('.ak-satz'),knopf=ak.querySelector('button'),oben=ak.querySelector('h1'),unten=ak.querySelector('.unten'),ki=ak.querySelector('.ki');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const gl=cv.getContext('webgl',{antialias:false,alpha:false});
+if(!gl)return;
+const prog=gl.createProgram();
+for(const[typ,code]of[[gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'],[gl.FRAGMENT_SHADER,`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform sampler2D a,b,m,l;uniform vec2 res,tilt;uniform float sc,rot,t,zu;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){
+ vec2 s=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y),q=(s-res*vec2(.5,.535))/sc;
+ if(rot>.5)q=vec2(-q.y,q.x);            /* hochkant: Kopf zeigt nach unten */
+ vec2 uv=q/vec2(1344.,756.)+.5;
+ float tief=smoothstep(.36,0.,length((uv-.5)*vec2(1.25,1.)));
+ uv-=tilt*tief*.016;
+ vec2 rand=smoothstep(vec2(0.),vec2(.21,.095),uv)*smoothstep(vec2(0.),vec2(.21,.095),1.-uv);
+ vec3 bg=vec3(.09),roh=texture2D(b,uv).rgb;
+ vec3 c=mix(texture2D(a,uv).rgb,vec3(.93,.95,.88),texture2D(l,uv).r*.24); /* vom Huhn nur das Geruest als Linien */
+ vec2 st=s/res,w=vec2(n(s*.018+t*.6),n(s*.018-t*.5))-.5;
+ float k=texture2D(m,st+w*.07).r+(n(s*.05+t)-.5)*.16;
+ c=mix(c,roh,smoothstep(.3,.42,k));
+ /* beim Schrumpfen bleibt nur der Teller, ringsum Pupillenschwarz */
+ gl_FragColor=vec4(mix(bg,c,rand.x*rand.y)*(1.-zu*smoothstep(300.,430.,length((uv-.5)*vec2(1344.,756.)))),1);
+}`]]){const s=gl.createShader(typ);gl.shaderSource(s,code);gl.compileShader(s);gl.attachShader(prog,s)}
+gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return;
+ak.classList.remove('still');
+const still=()=>ak.classList.add('still');
+satz.firstElementChild.innerHTML=satz.textContent.trim().split(' ').map(w=>`<i${w==='veganen'?' class="v"':''}>${w}</i>`).join(' ');
+const woerter=[...satz.querySelectorAll('i')];
+gl.useProgram(prog);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(prog,n);
+const tex=(i,name)=>{const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x);
+ for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ gl.uniform1i(U(name),i)};
+const maske=document.createElement('canvas'),mg=maske.getContext('2d');
+let W,H,dpr,hoch,maus=null,letzte=null,tilt=[0,0],start=0,p=0,laeuft=false,sichtbar=true;
+
+const bilder=['bilder/aufklaerung/braten.webp','bilder/aufklaerung/huhn.webp','bilder/aufklaerung/linien.webp'].map(src=>{const i=new Image();i.src=src;return i});
+Promise.all(bilder.map(i=>i.decode())).then(()=>{
+ bilder.forEach((im,i)=>{tex([0,1,3][i],'abl'[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im)});
+ tex(2,'m');mass();addEventListener('resize',mass);addEventListener('scroll',rollen,{passive:true});
+ new IntersectionObserver(e=>{sichtbar=e[0].isIntersecting;weiter()}).observe(ak);
+ start=performance.now();rollen();weiter();
+}).catch(still);
+
+function mass(){
+ if(W===st.clientWidth&&H===st.clientHeight)return; /* Adressleiste am Handy: nichts neu, sonst ist das Freigewischte weg */
+ W=st.clientWidth;H=st.clientHeight;dpr=Math.min(devicePixelRatio||1,1.5);hoch=H>W;
+ cv.width=W*dpr;cv.height=H*dpr;maske.width=Math.ceil(W/5);maske.height=Math.ceil(H/5);
+ gl.viewport(0,0,cv.width,cv.height);rollen();
+}
+/* Huhn samt Teller ist ~780x610 Bildpunkte groß */
+const massstab=()=>hoch?Math.min(W*.98/610,H*.62/780):Math.min(W*.8/780,H*.66/610);
+function fleck(x,y,r){const g=mg.createRadialGradient(x/5,y/5,0,x/5,y/5,r/5);g.addColorStop(0,'#fff');g.addColorStop(.5,'#ffffffcc');g.addColorStop(1,'#fff0');mg.fillStyle=g;mg.beginPath();mg.arc(x/5,y/5,r/5,0,7);mg.fill()}
+function bild(jetzt){
+ if(!sichtbar||p>.46){laeuft=false;return}
+ const t=(jetzt-start)/1000,r=Math.max(90,Math.min(W,H)*.2);
+ mg.fillStyle='rgba(0,0,0,.045)';mg.fillRect(0,0,maske.width,maske.height);
+ let pos=maus;
+ if(!pos&&t>.7&&t<2.4){const k=(t-.7)/1.7,m=massstab(); /* zeigt einmal von selbst, was passiert */
+  const along=(90-420*k)*m,quer=Math.sin(k*5)*45*m;pos=hoch?[W/2+quer,H/2-along]:[W/2+along,H/2+quer]}
+ if(pos){const v=letzte||pos,d=Math.hypot(pos[0]-v[0],pos[1]-v[1]),z=Math.max(1,Math.ceil(d/(r*.3)));
+  for(let i=1;i<=z;i++)fleck(v[0]+(pos[0]-v[0])*i/z,v[1]+(pos[1]-v[1])*i/z,r)}
+ letzte=pos;
+ const ziel=maus?[maus[0]/W*2-1,maus[1]/H*2-1]:[Math.sin(t*.7),Math.cos(t*.53)*.6];
+ tilt=tilt.map((v,i)=>v+(ziel[i]-v)*.06);
+ gl.activeTexture(gl.TEXTURE2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,maske);
+ gl.uniform2f(U('res'),cv.width,cv.height);gl.uniform2f(U('tilt'),tilt[0],tilt[1]);
+ gl.uniform1f(U('sc'),massstab()*dpr);gl.uniform1f(U('rot'),hoch?1:0);gl.uniform1f(U('t'),t);gl.uniform1f(U('zu'),weich(k(.04,.22,p)));
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ requestAnimationFrame(bild);
+}
+function weiter(){if(!laeuft&&sichtbar&&p<=.46){laeuft=true;requestAnimationFrame(bild)}}
+
+/* Scrollen: Teller schrumpft in die Pupille, dann der Satz, dann kurz das Auge */
+const k=(a,b,x)=>Math.min(1,Math.max(0,(x-a)/(b-a))),weich=x=>x*x*(3-2*x);
+function rollen(){
+ const x=KOPF-ak.getBoundingClientRect().top,ende=ak.offsetHeight-H,f=H*.45;
+ p=k(0,ende-f,x);st.style.opacity=1-k(ende-f,ende,x);
+ const e=weich(k(.04,.4,p)),breite=Math.min(W*1.25,H)*1.75,pr=breite*.109,voll=Math.hypot(W,H)/2+2;
+ auge.style.width=breite+'px';auge.style.left=W/2-breite*.521+'px';auge.style.top=H/2-breite*2/3*.523+'px';
+ auge.style.transformOrigin='52.1% 52.3%';auge.style.transform=`scale(${2.1-1.1*e+.08*k(.82,1,p)})`;
+ const dunkel=weich(k(.4,.48,p))-weich(k(.8,.9,p));
+ auge.style.opacity=k(.06,.3,p)*(1-.68*dunkel);
+ const rad=voll*1.35+(pr-voll*1.35)*e,m=`radial-gradient(circle at 50% 50%,#000 ${rad*.72}px,#0000 ${rad}px)`;
+ tel.style.maskImage=tel.style.webkitMaskImage=e?m:'';tel.style.background=`rgb(${[0,0,0].map(()=>Math.round(23*(1-k(.04,.2,p))))})`;
+ tel.style.opacity=1-k(.34,.46,p);tel.style.visibility=p>.46?'hidden':'';
+ cv.style.transform=`scale(${1+(2*pr/(massstab()*700)-1)*e})`;
+ oben.style.opacity=unten.style.opacity=1-k(.02,.12,p);ki.style.opacity=1-k(.34,.46,p);
+ knopf.style.pointerEvents=p>.06?'none':'';
+ satz.style.opacity=k(.4,.46,p)*(1-k(.8,.88,p));
+ const n=k(.44,.66,p)*woerter.length;woerter.forEach((w,i)=>w.style.opacity=.14+.86*k(i,i+1,n));
+ weiter();
+}
+
+/* Zeiger */
+const ort=ev=>{const r=st.getBoundingClientRect();return[ev.clientX-r.left,ev.clientY-r.top]};
+const oberkante=()=>ak.getBoundingClientRect().top+scrollY-KOPF;
+let tipp=null;
+const halten=an=>{ak.classList.toggle('fest',an);knopf.textContent=an?'Weiter':'Festhalten';
+ ak.querySelector('.finger').textContent=an?'Mit dem Finger freiwischen':'Tippen zum Festhalten, dann freiwischen';
+ if(an)scrollTo({top:oberkante(),behavior:'smooth'})};
+cv.addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse'||ak.classList.contains('fest'))maus=ort(ev)});
+cv.addEventListener('pointerdown',ev=>{maus=ort(ev);tipp=[ev.clientX,ev.clientY];letzte=null});
+cv.addEventListener('pointerup',ev=>{if(ev.pointerType!=='mouse'){maus=null;
+ if(tipp&&Math.hypot(ev.clientX-tipp[0],ev.clientY-tipp[1])<10&&!ak.classList.contains('fest'))halten(true)}});
+cv.addEventListener('pointercancel',()=>maus=null);
+cv.addEventListener('pointerleave',()=>maus=null);
+knopf.addEventListener('click',()=>{const an=!ak.classList.contains('fest');halten(an);
+ if(!an)scrollTo({top:oberkante()+(ak.offsetHeight-H)*.72,behavior:'smooth'})});
+})();
+
+/* Szenen */
+(()=>{
+const wurzel=document.getElementById('aks'),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const k=(a,b,x)=>Math.min(1,Math.max(0,(x-a)/(b-a))),zahl=new Intl.NumberFormat('de-DE');
+const zufall=i=>{const v=Math.sin(i*91.7)*43758.5;return v-Math.floor(v)};
+const t0=performance.now(),tnum=document.getElementById('tnum');
+const zaehlen=()=>tnum.textContent=zahl.format(Math.floor((performance.now()-t0)/1000*2800));
+zaehlen();setInterval(zaehlen,ruhig?1000:100);
+const S=n=>wurzel.querySelector('.sz.'+n);
+
+/* Lichtpunkte in der Nacht: 8800 Stueck, einer je 10 Millionen Tiere. Weit weg aus einem fertigen Bild, nah dran einzeln. */
+const augen=S('augen'),cv=augen.querySelector('canvas'),g=cv.getContext('2d'),nah=augen.querySelector('.nah');
+const N=8800,stempel=document.createElement('canvas');stempel.width=stempel.height=48;
+{const c=stempel.getContext('2d'),v=c.createRadialGradient(24,24,0,24,24,24);for(const[o,f]of[[0,'#fffaf0'],[.34,'#ffe9c4'],[.5,'#ffd99a55'],[1,'#ffd99a00']])v.addColorStop(o,f);c.fillStyle=v;c.fillRect(0,0,48,48)}
+let W=0,H=0,d=1,P=[],zelle=[1,1],ganz=null,stand='';
+const punkt=(c,x,y,b)=>{const r=b*.62;c.drawImage(stempel,x-r/2,y-r/2,r,r)};
+function legen(){
+ if(W===cv.clientWidth&&H===cv.clientHeight)return;
+ W=cv.clientWidth;H=cv.clientHeight;d=Math.min(1.5,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;
+ const spalten=Math.ceil(Math.sqrt(N*W/H)),reihen=Math.ceil(N/spalten);zelle=[W/spalten,H/reihen];
+ P=Array.from({length:spalten*reihen},(_,i)=>[(i%spalten-.2+zufall(i)*1.4)*zelle[0],((i/spalten|0)-.2+zufall(i+7)*1.4)*zelle[1],zufall(i+13)]).sort((a,b)=>a[2]-b[2]).slice(0,N);
+ ganz=null;stand='';
+}
+function augenMalen(anteil,z){
+ const n=Math.round(N*anteil),key=n+'|'+z.toFixed(3);if(key===stand||!W)return;stand=key;
+ g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+ const b=Math.min(zelle[0],zelle[1]*1.6);
+ if(z<1.6){ /* Gesamtbild nur neu bauen, wenn sich die Anzahl geaendert hat */
+  if(!ganz){ganz=document.createElement('canvas');ganz.width=cv.width;ganz.height=cv.height;ganz.n=0}
+  const c=ganz.getContext('2d');if(n<ganz.n){c.clearRect(0,0,ganz.width,ganz.height);ganz.n=0}
+  c.setTransform(d,0,0,d,0,0);for(let i=ganz.n;i<n;i++)punkt(c,P[i][0],P[i][1],b);ganz.n=n;
+  g.drawImage(ganz,W/2*(1-z),H/2*(1-z),W*z,H*z);return}
+ for(let i=0;i<n;i++){const x=W/2+(P[i][0]-W/2)*z,y=H/2+(P[i][1]-H/2)*z;if(x>-40*z&&x<W+40*z&&y>-20*z&&y<H+20*z)punkt(g,x,y,b*z)}
+}
+
+/* Rauch ueber den Tellern: Flaeche der Wolke waechst im echten Verhaeltnis 1 zu 4 */
+const klima=S('klima'),rc=klima.querySelector('canvas'),rg=rc.getContext('2d');
+const wolke=document.createElement('canvas');wolke.width=wolke.height=64;
+{const c=wolke.getContext('2d'),v=c.createRadialGradient(32,32,0,32,32,32);v.addColorStop(0,'rgba(215,220,226,.5)');v.addColorStop(1,'rgba(215,220,226,0)');c.fillStyle=v;c.fillRect(0,0,64,64)}
+let menge=4,rauchLaeuft=false,rauchSichtbar=false;
+function rauch(t){
+ const w=rc.clientWidth,h=rc.clientHeight;if(!w)return;if(rc.width!==w){rc.width=w;rc.height=h}
+ rg.clearRect(0,0,w,h);
+ for(const[x,n]of[[.27,1],[.73,menge]]){const s=Math.sqrt(n);
+  for(let i=0;i<34;i++){const a=(zufall(i)+t/5200)%1,hoehe=h*.25*s*a,r=w*.022*s*(.5+a),
+   qx=x*w+Math.sin(a*6+i+t/1400)*w*.018*s*a+(zufall(i+5)-.5)*w*.07*s;
+   rg.globalAlpha=Math.sin(Math.PI*a)*.8;rg.drawImage(wolke,qx-r,h*.64-hoehe-r,r*2,r*2)}}
+}
+function rauchen(t){if(!rauchSichtbar){rauchLaeuft=false;return}rauch(t);requestAnimationFrame(rauchen)}
+
+/* Woerter nacheinander hell */
+const teile=el=>{el.innerHTML=el.textContent.trim().split(' ').map(w=>`<i>${w}</i>`).join(' ');return[...el.querySelectorAll('i')]};
+const sagen=(w,p)=>{const n=p*w.length;w.forEach((e,i)=>e.style.opacity=.16+.84*k(i,i+1,n))};
+const worte={};
+
+const SZENE={
+ stall(p,s){const[sagt,z]=s.querySelector('.stapel').children;worte.stall??=teile(sagt);sagen(worte.stall,k(0,.38,p));
+  sagt.style.opacity=1-k(.46,.56,p);z.style.opacity=k(.54,.64,p);z.style.visibility=p<.5?'hidden':''},
+ augen(p,s){const[sagt,z]=s.querySelector('.stapel').children;worte.augen??=teile(sagt);sagen(worte.augen,k(0,.14,p));
+  sagt.style.opacity=1-k(.17,.23,p);z.style.opacity=k(.34,.42,p);z.style.visibility=p<.3?'hidden':'';
+  nah.style.opacity=k(.19,.25,p)*(1-k(.36,.46,p));nah.style.transform=`scale(${1.25-1.05*k(.2,.46,p)})`;
+  const weit=k(.36,.9,p),anteil=k(.34,.88,p);cv.style.opacity=k(.34,.42,p);
+  s.querySelector('.big').textContent=Math.round(88*anteil)+' Mrd.';
+  augenMalen(.02+.98*anteil,Math.pow(14,1-weit))},
+ klima(p,s){const n=1+3*k(.1,.75,p);menge=n;s.querySelector('.big').textContent=Math.floor(n+.02)+'×'},
+ land(p,s){const f=76*k(.12,.8,p);s.style.setProperty('--f',f+'%');s.querySelector('.big').textContent='−'+Math.round(f)+' %'},
+ diabetes(p,s){s.querySelector('.big').textContent='−'+Math.round(23*k(.08,.65,p))+' %'},
+ appell(){}
+};
+
+const film=wurzel.querySelector('.filme');
+function fertig(){ /* Standbild: alles zeigen */
+ legen();stand='';augenMalen(1,1);menge=4;rauch(1800)}
+ruhig&&fertig();
+if(ruhig){addEventListener('resize',fertig);return}
+
+const L=Object.keys(SZENE).map(n=>({n,s:S(n)}));
+L.forEach(x=>x.s.classList.add('bew'));
+/* wer folgt, liegt um eine Buehne hoeher und wird erst sichtbar, wenn er feststeht */
+for(const x of L){x.vor=x.n!=='appell';x.nach=x.n!=='diabetes'&&x.n!=='appell';x.vor&&x.s.classList.add('folgt')}film.classList.add('an-rein');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}}),{threshold:.15});
+[...film.children].forEach((c,i)=>{c.style.transitionDelay=(i%3)*90+'ms';io.observe(c)});
+new IntersectionObserver(e=>{rauchSichtbar=e[0].isIntersecting;if(rauchSichtbar&&!rauchLaeuft){rauchLaeuft=true;requestAnimationFrame(rauchen)}}).observe(klima);
+function rollen(){
+ const kopf=parseFloat(getComputedStyle(wurzel).getPropertyValue('--kopf'))||0;
+ for(const{n,s,vor,nach}of L){const r=s.getBoundingClientRect(),bn=s.firstElementChild;if(r.bottom<0||r.top>innerHeight*2)continue;
+  const x=kopf-r.top,H=bn.offsetHeight,ende=r.height-H,f=H*.45,o=(vor?k(0,f,x):1)*(nach?1-k(ende-f,ende,x):1);
+  bn.style.opacity=o;bn.style.visibility=o?'':'hidden';
+  const p=k(vor?f*.5:0,ende-(nach?f:0),x);s.style.setProperty('--p',p.toFixed(4));SZENE[n](p,s)}
+}
+let warte=0;const gleich=()=>warte||=requestAnimationFrame(()=>{warte=0;rollen()});
+addEventListener('scroll',gleich,{passive:true});addEventListener('resize',()=>{legen();gleich()});
+legen();rollen();
+})();
+</script>
+<footer class="f3"><div class="fl"><div><b>Pflanzenkompass</b><p>Orientierung, Aufklärung und Unterstützung für alle, die Tiere schützen wollen.</p></div><div><b>Wissen</b><a href="dossiers.html">Alle Dossiers</a><a href="spickzettel.html">Spickzettel</a></div><div><b>Alltag</b><a href="index.html#faq">Erste Schritte</a><a href="alltag.html">Alltag</a><a href="alltag.html#mikroaktivismus">Mikroaktivismus</a></div><div><b>Projekt</b><a href="ueber-mich.html">Über mich</a></div><div><b>Rechtliches</b><a href="index.html#impressum">Impressum</a><a href="index.html#datenschutz">Datenschutz</a><a href="index.html#haftung">Haftungsausschluss</a></div></div><p class="fine">Keine medizinische Beratung. Recherche: Zu jeder Zahl gibt es einen Link zur Originalquelle, am liebsten von Behörden, Fachgesellschaften und Übersichtsarbeiten. Fremdsprachige Studien sind sinngemäß übersetzt. Fehler gefunden? Schreib mir an <a href="mailto:pflanzenkompass@icloud.com">pflanzenkompass@icloud.com</a>.</p><p class="wm" aria-hidden="true">Pflanzen<span>kompass</span></p></footer><script src="menue.js" defer></script></body></html>

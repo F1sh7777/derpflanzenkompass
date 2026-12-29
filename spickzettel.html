@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="dossier.css"><style>
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-var-latin.woff2) format("woff2")}
 :root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--blau:#0071e3}
-html{background:#fff;scroll-snap-type:y proximity;scroll-padding-top:189px}
+html{background:#fff;scroll-snap-type:y proximity;scroll-padding-top:64px}
 html.liste{background:#f2f2f7;scroll-snap-type:none}
 body{background:transparent!important;margin:0;overflow-x:hidden;color:#1d1d1f}
 [hidden]{display:none!important}
@@ -14,30 +14,46 @@ body{background:transparent!important;margin:0;overflow-x:hidden;color:#1d1d1f}
 .einl{box-sizing:border-box;max-width:668px;background:#fffffff0;border-radius:18px;padding:18px 20px;margin:28px 16px 36px;font-size:16px;line-height:1.55;box-shadow:0 10px 30px -14px #2a170866}.einl p{margin:0}
 @media(min-width:700px){.einl{margin-left:auto;margin-right:auto}}
 .liste .einl{display:none}
-html.handyauf{background:#b98f62}
+html.handyauf{background:#3b2a1c}
 html{scrollbar-gutter:stable}
 .liste #sz h1{background:#f2f2f7;box-shadow:0 60px 0 #f2f2f7}
-#holz{position:fixed;inset:0;z-index:-1;background:#b98f62 url(bilder/holztisch.jpg) center/cover}
-#holz::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 28% 18%,#fff5e055,transparent 55%),radial-gradient(130% 100% at 50% 45%,transparent 50%,#2a170866)}
+#holz{position:fixed;inset:-30px;z-index:-1;background:#3b2a1c url(bilder/spickzettel/metall-oben.webp) center/cover;filter:blur(14px) brightness(.92)}
 .liste #holz{display:none}
 #sz{position:relative;max-width:700px;margin:0 auto;padding:0 16px;font-family:var(--sf)}
 #sz *{box-sizing:border-box}
-#sz h1{position:sticky;top:64px;z-index:30;height:65px;font:700 34px/1.1 var(--sf);letter-spacing:-.02em;margin:0;padding:22px 0 6px;text-align:center;color:#1d1d1f}
+#sz h1{position:sticky;top:64px;z-index:30;height:65px;font:700 34px/1.1 var(--sf);letter-spacing:-.02em;margin:0;padding:22px 0 6px;text-align:center;color:#fff;text-shadow:0 1px 3px #000c,0 0 22px #000b;pointer-events:none}
+.liste #sz h1{color:#1d1d1f;text-shadow:none}
 #q2{flex:1;min-width:0;border:0;background:none;outline:0;font:400 17px var(--sf);color:#1d1d1f;padding:0;margin:0}
-/* Tisch */
-.weg{position:relative}.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
-.tisch{position:sticky;top:189px;height:calc(100svh - 189px);min-height:400px;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.mappe{--b:min(82vw,380px);--h:min(56svh,470px);position:absolute;left:50%;top:50%;width:var(--b);height:var(--h);margin:calc(var(--h)/-2 + 8px) 0 0 calc(var(--b)/-2);border:0;padding:0;background:none;font:inherit;color:#2b2118;text-align:left;cursor:pointer;will-change:transform}
-.koerper,.lasche{background-color:var(--m);background-image:var(--papier)}
-.koerper{position:absolute;inset:0;border-radius:3px 10px 10px 10px;padding:7% 7% 6%;display:flex;flex-direction:column;box-shadow:0 1px 1px #3a220c66,0 3px 6px #3a220c40,0 14px 28px -6px #3a220c55,inset 0 1px 0 #fff6,inset 0 -1px 0 #0002}
-.mappe.hoch .koerper{box-shadow:0 2px 3px #3a220c44,0 22px 46px -4px #3a220c66,inset 0 1px 0 #fff6}
-.lasche{position:absolute;bottom:calc(100% - 1px);left:0;width:44%;height:28px;border-radius:9px 26px 0 0;box-shadow:inset 0 1px 0 #fff6}
-.schild{display:block;flex:1;min-height:0;overflow:hidden;background:#fdfcf9;border-radius:4px;padding:18px 18px 8px;box-shadow:0 1px 2px #0004;border-top:5px solid var(--f)}
-.schild b{display:block;font:700 clamp(22px,6.4vw,28px)/1.15 var(--sf);letter-spacing:-.015em;color:#1d1d1f}
-.schild small{display:block;font-size:14px;color:#6e6e73;margin:4px 0 12px}
-.schild span{display:block;font-size:14.5px;line-height:1.35;padding:9px 0;border-top:1px solid #0000001a;color:#3a3a3c}
-.los{align-self:center;margin-top:16px;background:var(--blau);color:#fff;border-radius:980px;padding:11px 30px;font:600 16px var(--sf);box-shadow:0 2px 6px #0004}
-.mappe:focus-visible .koerper{outline:3px solid var(--blau);outline-offset:3px}
+/* Schreibtisch: vorn (Schublade geht auf), dann Blick von oben mit den Akten */
+.weg{position:relative;margin-top:-65px}.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
+.tisch{position:sticky;top:64px;height:calc(100svh - 64px);min-height:420px;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#3b2a1c}
+.grund{position:absolute;inset:-30px;background:url(bilder/spickzettel/metall-oben.webp) center/cover;filter:blur(14px) brightness(.9)}
+.welt{position:absolute;left:0;top:0;transform-origin:0 0;display:block;max-width:none}
+.randlos{-webkit-mask-image:linear-gradient(#0000,#000 6%,#000 94%,#0000);mask-image:linear-gradient(#0000,#000 6%,#000 94%,#0000)}
+.stuhl{position:absolute;right:0;top:0;bottom:0;background:url(bilder/spickzettel/metall-oben.webp) no-repeat;-webkit-mask-image:linear-gradient(90deg,#0000,#000 34px);mask-image:linear-gradient(90deg,#0000,#000 34px)}
+.liege{position:absolute;border:0;margin:0;padding:8px;cursor:pointer;border-radius:44px;background:#141416;box-shadow:inset 0 0 0 2px #5a5b60,inset 0 0 0 4px #0a0a0b,-6px 16px 34px #000c,0 3px 6px #000a;font-family:var(--sf);text-align:left;display:flex}
+.liege>span{flex:1;position:relative;display:block;border-radius:37px;background:linear-gradient(160deg,#fff,#eef0f4);overflow:hidden;padding:48px 12px 12px}
+.liege i{position:absolute;left:50%;top:9px;width:36%;height:25px;margin-left:-18%;border-radius:20px;background:#000}
+.liege b{display:block;font:600 17px var(--sf);color:#1d1d1f;text-align:center}
+.liege .tags{margin-top:72px;justify-content:center}
+.liege .tags span{border-radius:980px;background:#e6e8ee;color:var(--blau);font:500 13px var(--sf);padding:6px 11px}
+.liege small{display:block;text-align:center;font:600 12px var(--sf);color:#6e6e73;margin-bottom:8px}
+.liege:focus-visible{outline:3px solid var(--blau);outline-offset:3px}
+.sockel{position:absolute;left:8px;right:8px;bottom:-4px;height:136px;border-radius:44px 44px 0 0;background:#1b1b1d;box-shadow:inset 0 0 0 2px #55565a,inset 0 0 0 4px #0c0c0d,0 -10px 30px -6px #2a1708aa}
+.sockel::after{content:"";position:absolute;left:9px;right:9px;top:9px;bottom:0;border-radius:36px 36px 0 0;background:#f9f9f9}
+.sockel i{position:absolute;z-index:1;left:50%;top:18px;width:104px;height:25px;margin-left:-52px;border-radius:20px;background:#000}
+.sockel b{position:absolute;z-index:1;left:0;right:0;top:50px;text-align:center;font:600 17px var(--sf);color:#1d1d1f}
+.faecher{position:absolute;inset:0;pointer-events:none}
+.mappe{--fw:375px;position:absolute;left:0;top:0;width:var(--fw);border:0;padding:0;background:none;font:inherit;color:#2b2118;text-align:left;cursor:pointer;pointer-events:none!important}
+.reiter,.blatt{pointer-events:auto;will-change:transform}.faecher.zu .reiter,.faecher.zu .blatt{pointer-events:none}
+.reiter{position:absolute;left:0;top:0;height:26px;display:flex;align-items:center;justify-content:center;padding:0 8px;border-radius:4px 4px 2px 2px;border-bottom:3px solid var(--f);background:linear-gradient(#fbf4e2,#e3d1a9);box-shadow:0 5px 8px #000b,0 1px 0 #6b4a26}
+.reiter i{font:600 11.5px/1.05 var(--sf);font-style:normal;text-align:center;color:#24180c;overflow:hidden;max-height:100%}
+.blatt{position:absolute;inset:0;display:block;overflow:hidden;transform-origin:50% 100%;box-shadow:0 14px 28px #0009;border-radius:6px 10px 4px 4px;background:url(bilder/spickzettel/akte.webp) center/100% 100%;padding:calc(var(--fw)*.06) calc(var(--fw)*.075)}
+.blatt b{display:block;font:700 calc(var(--fw)*.072)/1.12 var(--sf);letter-spacing:-.015em;color:#1d1d1f;border-bottom:4px solid var(--f);padding-bottom:6px}
+.blatt small{display:block;font-size:max(12px,calc(var(--fw)*.036));color:#4b3a28;margin:6px 0 4px}
+.blatt .ein{display:block;font-size:max(13px,calc(var(--fw)*.04));line-height:1.3;padding:calc(var(--fw)*.02) 0;border-top:1px solid #0000002a;color:#22180e}
+.los{display:table;margin:calc(var(--fw)*.03) auto 0;background:#f4e9cd;color:#3a2410;border:1.5px solid #5d3f1f;border-radius:3px;outline:1px solid #5d3f1f66;outline-offset:-5px;padding:9px 24px;font:700 12px var(--sf);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 2px 4px #0006;transform:rotate(-1deg)}
+.mappe:focus-visible .blatt{outline:3px solid var(--blau);outline-offset:3px}
 /* Ergebnisse im Apple-Stil */
 #ergebnis{min-height:75svh;padding-bottom:70px}
 #zurueck{border:0;background:none;color:var(--blau);font:400 17px var(--sf);cursor:pointer;padding:8px 0}
@@ -69,7 +85,7 @@ mark{background:#ffe38a;color:inherit;border-radius:3px}
 .chat .ft{justify-content:flex-end;padding-right:6px}.chat .ft button{margin:0;padding:6px 13px}
 /* Handy auf dem Holztisch */
 html.handyauf{overflow:hidden}
-#handy{position:fixed;left:0;top:0;z-index:100;width:100%;height:100%;background:#b98f62 url(bilder/holztisch.jpg) center/cover;overflow:hidden;font-family:var(--sf);opacity:0;transition:opacity .25s}
+#handy{position:fixed;left:0;top:0;z-index:100;width:100%;height:100%;background:#3b2a1c url(bilder/spickzettel/metall-oben.webp) center/cover;overflow:hidden;font-family:var(--sf);opacity:0;transition:opacity .25s}
 #handy.da{opacity:1}
 #handy *{box-sizing:border-box}
 .geraet{position:absolute;left:50%;top:40px;width:min(400px,100% - 20px);height:min(800px,100% - 50px);transform:translate(-50%,110%);transition:transform .5s cubic-bezier(.32,.72,0,1);padding:9px;border-radius:54px;background:#1b1b1d;box-shadow:inset 0 0 0 2px #55565a,inset 0 0 0 4px #0c0c0d,0 4px 8px #2a170877,0 30px 60px -10px #2a1708aa}
@@ -112,8 +128,19 @@ html.handyauf{overflow:hidden}
 <a class="skip3" href="#inhalt">Zum Inhalt springen</a><header class="top"><div class="in"><div class="lft3"><a class="ava3" href="ueber-mich.html" title="Über mich"><img src="bilder/ich/avatar.jpg" alt="Über mich" width="40" height="40"></a><a class="logo" href="index.html#start"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1e8a5f"/><path d="M20 6c7 6 7 22 0 28-7-6-7-22 0-28z" fill="#c6e36b"/><path d="M20 10v20" stroke="#1e8a5f" stroke-width="1.6" stroke-linecap="round"/></svg>Pflanzenkompass</a></div><a class="back home3b" href="index.html#start">⌂ Start</a></div></header>
 <main id="sz">
 <h1>Spickzettel</h1>
-<div class="leerplatz"></div>
-<div class="weg" id="weg"><div class="tisch" id="reiter"></div></div>
+<div class="weg" id="weg"><div class="tisch" id="reiter">
+<div class="grund" aria-hidden="true"></div>
+<img class="welt" id="oben" src="bilder/spickzettel/metall-oben.webp" alt="" width="1344" height="756">
+<svg class="welt" id="vorn" viewBox="0 0 1344 756" width="1344" height="756" aria-hidden="true">
+<defs><clipPath id="vorraum"><polygon points="420,465 611,438 757,499 755,678 549,725 422,636"/></clipPath>
+<clipPath id="kasten"><polygon points="420,478 592,451 757,499 755,678 549,725 424,640"/></clipPath></defs>
+<image href="bilder/spickzettel/metall.webp" width="1344" height="756"/>
+<g id="lade" clip-path="url(#vorraum)"><polygon points="420,465 611,438 612,598 423,636" fill="#17140f"/><g id="front"><image href="bilder/spickzettel/metall-offen.webp" width="1344" height="756" clip-path="url(#kasten)"/></g></g></svg>
+<div class="stuhl" id="stuhl" hidden></div>
+<button type="button" class="liege" id="anruf" aria-label="Handy: Einwand suchen"><span><i></i><b>Spickzettel</b><span class="tags" id="liegetags"></span></span></button>
+<div class="faecher" id="faecher"></div>
+<div class="sockel" id="sockel" aria-hidden="true" hidden><i></i><b>Spickzettel</b></div>
+</div></div>
 <div id="ergebnis" hidden><button type="button" id="zurueck">‹ Alle Themen</button><p id="info" aria-live="polite"></p><div id="liste"></div></div>
 </main>
 <div class="einl"><p>84 Einwände, die man immer wieder hört, jeweils mit einer kurzen Antwort, die sich auf Studien stützt. Die Belege stehen in den verlinkten Dossiers.</p></div>
@@ -272,7 +299,7 @@ const chips=(titel,liste,q)=>{const u=[],sn=new Set([q]);for(const w of liste){c
  return u.length?`<span class="spk-sug"><span>${titel}</span>${u.map(w=>`<button type="button">${w}</button>`).join('')}</span>`:''};
 function zeichne(){const zeigen=offen!==null;
  if(zeigen!==inListe){inListe=zeigen;const y=scrollY;document.documentElement.classList.toggle('liste',zeigen);W.hidden=zeigen;E.hidden=!zeigen;
-  if(zeigen){merk=y;scrollTo(0,0)}else{scrollTo(0,merk);ziel()}}
+  if(zeigen){merk=y;scrollTo(0,0);leiste()}else{scrollTo(0,merk);neu()}}
  if(!zeigen)return;
  const e=suche('',offen);
  chat=!e.leer&&e.treffer.length<=3;L.classList.toggle('chat',chat);[...L.children].forEach(zu);
@@ -282,26 +309,59 @@ function zeichne(){const zeigen=offen!==null;
  if(chat)[...L.children].forEach(auf)}
 /* Mappen */
 const THEMEN=[['Die 10 häufigsten','Alle',TOP,'#5e5e62'],...CATS.map((c,i)=>[c,c,all.filter(k=>k.c===c),PAPIER[i]])];
-const KARTON=['#d8b981','#d2b07a','#dcc08d','#cfae7b'];
-R.innerHTML=THEMEN.map((t,i)=>`<button type="button" class="mappe" data-c='${t[1]}' style="--m:${KARTON[i%4]};--f:${t[3]}"><span class="lasche" style="left:${[0,28,56][i%3]}%"></span><span class="koerper"><span class="schild"><b>${t[0]}</b><small>${t[2].length} Einwände</small>${t[2].slice(0,3).map(k=>`<span>„${k.q}“</span>`).join('')}</span><span class="los">Öffnen</span></span></button>`).join('');
-const M=[...R.children],n=M.length,DREH=[-1.2,2.1,-2.4,1.4,-.6,2.6,-1.8,.9,-2.1,1.7,-1];
-const SCHRITT=()=>innerHeight*.45,oben=()=>W.getBoundingClientRect().top+scrollY-189;
-W.style.height=`calc(100svh - 189px + ${(n-1)*45}svh)`;
-M.forEach((m,i)=>{const p=document.createElement('i');p.className='snap';p.style.top=i*45+'svh';p.style.scrollMarginTop='189px';W.append(p)});
-let soll=0,ist=0,lauf=0;
-function male(){M.forEach((m,i)=>{const d=i-ist,w=m.offsetWidth,seite=i%2?1:-1,f=Math.max(0,Math.min(1,-d)),e=f*f*(3-2*f);
-  const weit=Math.min(innerWidth/2+w*.36,w*1.08),x=seite*e*weit,y=d>0?-Math.min(d,7)*3:e*(((i*37)%60)-20),dreh=DREH[i%11]*(d>.001||f?1:.35)+seite*e*6;
-  m.style.transform=`translate3d(${x}px,${y}px,0) rotate(${dreh}deg)`;m.style.zIndex=d<-.001?n+i:n-i;
-  m.classList.toggle('hoch',f>.04&&f<.96);m.style.visibility=d>7||d<-4?'hidden':'visible';m.style.pointerEvents=Math.abs(d)<.5?'auto':'none'})}
-function schritt(){ist+=(soll-ist)*(RUHIG?1:.16);if(Math.abs(soll-ist)<.002){ist=soll;lauf=0}else lauf=requestAnimationFrame(schritt);male()}
-function ziel(){if(W.hidden)return;soll=Math.max(0,Math.min(n-1,(scrollY-oben())/SCHRITT()));if(!lauf)schritt()}
-addEventListener('scroll',ziel,{passive:true});addEventListener('resize',()=>{ziel();male()});ziel();male();
+R.querySelector('#faecher').innerHTML=THEMEN.map((t,i)=>`<button type="button" class="mappe" data-c='${t[1]}' style="--f:${t[3]}"><span class="reiter"><i>${t[0]}</i></span><span class="blatt"><b>${t[0]}</b><small>${t[2].length} Einwände</small>${t[2].slice(0,3).map(k=>`<span class="ein">„${k.q}“</span>`).join('')}<span class="los">Akte öffnen</span></span></button>`).join('');
+const F=$('faecher'),M=[...F.children],n=M.length,OB=$('oben'),VO=$('vorn'),ST=$('stuhl'),AN=$('anruf');
+// Schrittweite aus den Rastpunkten, sonst passt sie am Handy mit Adressleiste nicht (svh)
+const OE=2,SCHRITT=()=>W.lastElementChild.offsetTop/(n+OE-1),oben=()=>W.getBoundingClientRect().top+scrollY-64;
+W.style.height=`calc(100svh - 64px + ${(n+OE-1)*45}svh)`;
+for(let i=0;i<n+OE;i++){if(i&&i<OE)continue;const p=document.createElement('i');p.className='snap';p.style.top=i*45+'svh';W.append(p)}
+const k=(a,b,v)=>{v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)},misch=(a,b,v)=>a+(b-a)*v;
+/* Lage im Bild von oben (1344x756): Lade aussen x 172-622, innen 190-605, Vorderkante y 662; Handy auf dem Stuhl um 962/420 */
+let G;
+function mass(){const w=R.clientWidth,h=R.clientHeight,hoch=w<700,pw=Math.round(Math.max(256,Math.min(290,w*.2))),ph=Math.min(pw*2.02,h-104);
+ let s=Math.max(w/1344,h/756),x=(w-1344*s)/2,y=(h-756*s)/2,stuhl=false,tx,ty;
+ if(hoch){s=Math.max(h/756,w*.96/450);x=w/2-397*s;y=Math.min(0,h-132-662*s);y=Math.max(y,h-756*s-40)}
+ else if(172*s+x<8||962*s+x+pw/2>w-8){stuhl=true;s=Math.max(h/756,Math.min((w-pw-44)/450,1.2));x=(w-pw-30)/2-397*s;x=Math.max(x,14-172*s);y=(h-756*s)/2}
+ tx=stuhl?w-pw/2-14:x+962*s;ty=Math.max(ph/2+78,Math.min(h-ph/2-14,y+420*s));
+ G={w,h,s,x,y,hoch,stuhl,pw,ph,tx,ty,fw:Math.min(372*s,w-24,stuhl?w-pw-40:1e4)};
+ OB.style.width=1344*s+'px';OB.style.height=756*s+'px';OB.classList.toggle('randlos',756*s+y<h-1||y>0);
+ ST.hidden=!stuhl;if(stuhl){const l=Math.min(622*s+x,tx-pw/2-24);Object.assign(ST.style,{left:l+'px',backgroundSize:1344*s+'px '+756*s+'px',backgroundPosition:(tx-962*s-l)+'px '+(ty-420*s)+'px'})}
+ G.tel=hoch?null:{x:tx,y:ty};
+ M.forEach(m=>m.style.setProperty('--fw',G.fw+'px'))}
+let soll=0,ist=0,lauf=0,bild=0;
+function male(){const {w,h,s,x,y,hoch,fw,pw,ph}=G,t=Math.min(1,ist/OE),auf=k(.04,.55,t),um=k(.6,1,t);
+ /* 1. vorn: die tiefe Aktenlade faehrt heraus, dann faehrt die Kamera langsam hinein */
+ $('front').setAttribute('transform',`translate(${-126*(1-auf)},${-67*(1-auf)})`);$('lade').style.opacity=auf>.001?1:0;
+ const s1=Math.max(w/1344,h/756),x1=Math.max(w-1344*s1,Math.min(0,w/2-(hoch?590:672)*s1)),y1=(h-756*s1)/2,z=1+um*.9,fx=x1+590*s1,fy=y1+580*s1;
+ VO.style.transform=`translate(${fx+(x1-fx)*z}px,${fy+(y1-fy)*z}px) scale(${s1*z})`;VO.style.opacity=1-k(.38,.62,um);VO.style.filter=um>0&&um<1?`blur(${5*(1-Math.abs(um-.5)*2)}px)`:"";VO.style.visibility=um>.99?'hidden':'visible';
+ /* 2. von oben: kommt nah an der Lade an und faehrt ein Stueck zurueck */
+ const z2=1+(1-um)*.4,gx=x+397*s,gy=y+420*s;OB.style.transform=`translate(${gx+(x-gx)*z2}px,${gy+(y-gy)*z2}px) scale(${z2})`;OB.style.opacity=um>0?1:0;
+ $('sockel').hidden=!hoch;$('sockel').style.opacity=k(.75,1,t);
+ ST.style.opacity=k(.75,1,t);AN.style.opacity=k(.82,1,t);AN.style.visibility=t>.82&&G.tel?'visible':'hidden';
+ if(G.tel)Object.assign(AN.style,{left:G.tel.x-pw/2+'px',top:G.tel.y-ph/2+'px',width:pw+'px',height:ph+'px'});
+ /* 3. Haengeakten: die vordere stoesst nach oben, die naechsten stehen mit Reiter davor */
+ const f=ist-OE,unten=Math.min(y+655*s,h-(hoch?140:8)),lx=Math.max(8,Math.min(w-fw-8,x+392*s-fw/2)),oben_=Math.max(hoch?84:96,y+104*s),hh=Math.max(250,unten-205-oben_),
+  sb=Math.min(180*s,fw*.49),reihe=(unten-oben_-hh-10-26)/5.5;
+ F.style.opacity=k(.86,1,t);F.style.visibility=t>.86?'visible':'hidden';F.classList.toggle('zu',t<=.9);
+ M.forEach((m,i)=>{const e=k(0,1,1-Math.abs(i-f)*1.25),re=i%2,
+   sx=fw/2+(re?5:-sb-5),sy=hh+10+(Math.floor(i/2)+re/2)*reihe,
+   [tab,blatt]=m.children;
+  m.style.height=hh+'px';m.style.transform=`translate3d(${lx}px,${oben_}px,0)`;m.style.zIndex=Math.round(e*20)+1;
+  tab.style.width=misch(sb,fw*.42,e)+'px';tab.style.transform=`translate3d(${misch(sx,[0,.29,.58][i%3]*fw,e)}px,${misch(sy,-22,e)}px,0)`;
+  blatt.style.visibility=e>.02?'visible':'hidden';blatt.style.opacity=Math.min(1,e*1.6);blatt.style.transform=`translateY(${(1-e)*(sy-hh)}px) scale(${misch(.45,1,e)},${misch(.08,1,e)})`});leiste()}
+function schritt(){let v=(soll-ist)*(RUHIG?1:.2);if(!RUHIG&&Math.min(ist,ist+v)<OE)v=Math.max(-.022,Math.min(.022,v));ist+=v;if(Math.abs(soll-ist)<.002){ist=soll;lauf=0}else lauf=requestAnimationFrame(schritt);male()}
+function ziel(){if(W.hidden)return;soll=Math.max(RUHIG?OE:0,Math.min(n+OE-1,(scrollY-oben())/SCHRITT()));if(!lauf)schritt()}
+const neu=()=>{if(W.hidden)return;mass();ziel();male()};
+addEventListener('scroll',ziel,{passive:true});addEventListener('resize',neu);
 /* seitlich wischen blaettert auch */
-let x0=null,wisch=false;const geh=i=>scrollTo({top:oben()+Math.max(0,Math.min(n-1,i))*SCHRITT(),behavior:RUHIG?'auto':'smooth'});
+let x0=null,wisch=false;const geh=i=>scrollTo({top:oben()+(Math.max(0,Math.min(n-1,i))+OE)*SCHRITT(),behavior:RUHIG?'auto':'smooth'});
 R.addEventListener('pointerdown',ev=>{x0=ev.clientX;wisch=false});
-R.addEventListener('pointerup',ev=>{const dx=ev.clientX-(x0??ev.clientX);x0=null;if(Math.abs(dx)>40){wisch=true;geh(Math.round(soll)+(dx<0?1:-1))}});
-R.addEventListener('click',ev=>{const b=ev.target.closest('.mappe');if(b&&!wisch){offen=b.dataset.c;zeichne()}});
-R.addEventListener('focusin',ev=>{if(ev.target.matches(':focus-visible'))geh(M.indexOf(ev.target))});
+R.addEventListener('pointerup',ev=>{const dx=ev.clientX-(x0??ev.clientX);x0=null;if(Math.abs(dx)>40){wisch=true;geh(Math.round(soll)-OE+(dx<0?1:-1))}});
+/* Antippen: die vordere Akte oeffnet, ein Reiter dahinter holt seine Akte hoch */
+F.addEventListener('click',ev=>{const b=ev.target.closest('.mappe');if(!b||wisch)return;const i=M.indexOf(b);if(ev.detail&&Math.abs(soll-OE-i)>.5)return geh(i);offen=b.dataset.c;zeichne()});
+F.addEventListener('focusin',ev=>{if(ev.target.matches(':focus-visible'))geh(M.indexOf(ev.target))});
+$('liegetags').innerHTML=POPS.slice(0,5).map(w=>`<span data-w="${w}">${w}</span>`).join('');
+AN.addEventListener('click',ev=>{const w=ev.target.dataset.w;Q.focus();auf2();if(w){Q.value=w;vorschlaege()}});
 $('zurueck').addEventListener('click',()=>{offen=null;zeichne()});
 L.addEventListener('click',async ev=>{const el=ev.target.closest('.zettel');if(!el)return;
  if(ev.target.closest('.titel'))return chat?0:el.classList.contains('auf')?zu(el):auf(el);
@@ -310,9 +370,12 @@ L.addEventListener('click',async ev=>{const el=ev.target.closest('.zettel');if(!
 /* Kopieren, mit Ausweichweg fuer Browser ohne Zwischenablage-Zugriff */
 async function kopiere(t){try{await navigator.clipboard.writeText(t);return true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(__){}a.remove();return ok}}
 /* Handy */
-const leiste=()=>{$('form').style.top=$('handy').classList.contains('da')?'':Math.min(129,$('sz').getBoundingClientRect().bottom-60)+'px'};
-addEventListener('scroll',leiste,{passive:true});
+function leiste(){const f=$('form'),o=f.style,h=document.querySelector('#sz h1');if(h)h.style.translate='0 '+(W.hidden?0:Math.min(0,R.getBoundingClientRect().top-64))+'px';if($('handy').classList.contains('da')||W.hidden||!G){o.top=o.left=o.width=o.transform='';return}
+ const t=k(.72,1,Math.min(1,ist/OE)),b=f.offsetWidth||382;let top=129,mitte=G.w/2,breit=Math.min(382,G.w-20);
+ if(t){const z=G.hoch?[64+G.h-66,G.w/2,breit-30]:[64+G.ty-G.ph/2+82,G.tx,G.pw-14];top=misch(top,z[0],t);mitte=misch(mitte,z[1],t);breit=misch(breit,z[2],t)}
+ o.width=breit+'px';o.left=mitte+'px';o.top=top+Math.min(0,R.getBoundingClientRect().top-64)+'px';o.transform='translateX(-50%)'}
 const H=$('handy'),V=$('vor'),C=$('chat');
+addEventListener('scroll',leiste,{passive:true});neu();
 const el=(tag,klasse,text)=>{const x=document.createElement(tag);if(klasse)x.className=klasse;if(text!=null)x.textContent=text;return x};
 const zeige=chatten=>{C.hidden=!chatten;V.hidden=chatten};
 const zeile=(k,begriffe)=>{const b=el('button','vorschlag');b.type='button';const t=el('span','',`„${k.q}“`);if(begriffe.length)markiere(t,begriffe);b.append(t);b.onclick=()=>{Q.value='';Q.blur();sage(k,begriffe)};return b};
