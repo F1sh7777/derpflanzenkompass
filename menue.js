@@ -5,6 +5,10 @@ const zu=h=>(start?'':'index.html')+'#'+h;
 const css=`
 .top a.back,header.nav .links,.menu3{display:none!important}
 .top .right3{visibility:hidden}
+.pk-wort{display:inline-block;flex:none;background:#232825;color:#fff;padding:9px 13px;border-radius:999px;font:800 16px/1 Archivo,sans-serif;font-stretch:72%;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}.pk-wort span{color:#c6e36b}
+.top a.logo{display:flex!important}
+@media(max-width:400px){.pk-wort{font-size:13px;padding:8px 9px}}
+@media(max-width:340px){.pk-wort{font-size:11px;padding:7px}}
 .pk-oben{position:fixed;top:9px;right:clamp(14px,3vw,38px);z-index:70;display:flex;gap:8px;font:800 12.5px/1 Figtree,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em}
 .pk-oben a,.pk-oben button,.pkm-zu{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;min-width:44px;box-sizing:border-box;border-radius:999px;border:2px solid #2b2f2c;cursor:pointer;font:inherit;text-transform:inherit;letter-spacing:inherit}
 .pk-oben a{background:#fff;color:#2b2f2c}.pk-oben button{background:#2b2f2c;color:#fff;padding:0 16px;box-shadow:0 0 0 1px #fff6}
@@ -55,10 +59,11 @@ const css=`
 const ding=(i,name,h,x,y,hx,hy,bild)=>`<a class="pk-ding" href="${h}" aria-label="${name}" style="--i:${i};--x:${x}%;--y:${y}%;--hx:${hx}%;--hy:${hy}%"><i>${bild}</i></a>`;
 const zacken=Array.from({length:48},(_,i)=>{const a=i*Math.PI/24,r=i%2?92:99;return (100+r*Math.cos(a)).toFixed(1)+','+(100+r*Math.sin(a)).toFixed(1)}).join(' ');
 const lupe='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
-document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
+document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>')
+document.querySelectorAll('.top .logo,header.nav>a.keep,.mtop .logo').forEach(l=>l.innerHTML='<b class="pk-wort">Pflanzen<span>kompass</span></b>');;
 document.body.insertAdjacentHTML('beforeend',`<div class="pk-oben"><a href="${zu('suche')}" aria-label="Suche">${lupe}</a><button type="button" aria-expanded="false" aria-controls="pkm"><i aria-hidden="true"></i>Menü</button></div>
 <div class="pkm" id="pkm" role="dialog" aria-modal="true" aria-label="Menü">
-<div class="pkm-kopf"><a href="${zu('start')}">Pflanzenkompass</a><button type="button" class="pkm-zu">Schließen ✕</button></div>
+<div class="pkm-kopf"><a href="${zu('start')}">Pflanzen<span style="color:#c6e36b">kompass</span></a><button type="button" class="pkm-zu">Schließen ✕</button></div>
 <div class="pkm-feld" role="navigation" aria-label="Seiten"><p class="pkm-mitte" aria-hidden="true">Pflanzen<span>kompass</span></p>
 ${ding(0,'Erste Schritte',zu('faq'),50,15,27,12,'<div class="pk-komp"><img src="bilder/weg-kompass.webp" alt="" loading="lazy"><b>Erste Schritte</b></div>')}
 ${ding(1,'Dossiers','dossiers.html',18,27,75,20,'<div class="pk-buch"><b>Dossiers</b><small>50 Themen mit Quellen</small></div>')}
@@ -89,7 +94,7 @@ document.head.append(st);document.body.append(nav)}
 })();
 
 /* KI-Hinweis beim ersten Sehen (KI-Verordnung Art. 50) auf den Seiten mit erzeugten Bildern. */
-if(/\/(alltag|spickzettel|siegel|dossiers)\.html$/.test(location.pathname)){
+if(/\/(alltag|spickzettel|siegel|dossiers)(\.html)?$/.test(location.pathname)){
 const p=document.createElement('p');p.textContent='Bilder auf dieser Seite sind teils mit KI erzeugt.';
 p.style.cssText='position:fixed;left:10px;bottom:10px;z-index:60;margin:0;padding:6px 10px;border-radius:999px;background:#000b;color:#fff;font:600 12px/1.3 Figtree,system-ui,sans-serif;pointer-events:none';
 document.body.append(p);addEventListener('scroll',()=>p.hidden=scrollY>innerHeight,{passive:true});
