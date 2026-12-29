@@ -40,6 +40,11 @@ const css=`
 .pk-auge{width:clamp(130px,14vw,215px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden}
 .pk-auge img{width:100%;height:100%;object-fit:cover;scale:1.1}
 .pk-ding .pk-auge b{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;text-shadow:0 2px 6px #000,0 0 14px #000}
+.pk-foto{position:relative;container-type:inline-size}.pk-foto img{width:100%;height:auto;display:block}.pk-ding .pk-foto b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13.5cqw;line-height:1.05}
+.f-buch{width:clamp(108px,11vw,170px);rotate:-8deg}.pk-ding .f-buch b{left:12%;right:14%;top:30%;color:#f4efe0}.f-buch small{font:700 7cqw/1.25 Figtree,sans-serif;text-transform:none;color:#c6e36b;border-top:2px solid #c6e36b;margin-top:6cqw;padding-top:5cqw;text-align:center}
+.f-mappe{width:clamp(122px,12.5vw,195px);rotate:6deg}.pk-ding .f-mappe b{left:7%;right:7%;top:24%;height:23%;background:#fbf9f2;color:#2b2112;border-radius:3px;box-shadow:0 2px 6px #0006;font-size:13cqw}
+@media(max-width:700px){.f-mappe{width:94px}.f-siegel{width:100px}.f-buch small{display:none}}
+.f-siegel{width:clamp(120px,12.5vw,190px);rotate:-8deg}.pk-ding .f-siegel b{inset:0;color:#f4efe0;font-size:14cqw}
 .pk-komp{width:clamp(140px,15vw,235px);position:relative}
 .pk-komp img{width:100%;height:auto;display:block;border-radius:50%}
 .pk-ding .pk-komp b{position:absolute;left:50%;bottom:-6px;translate:-50% 0;white-space:nowrap;background:#1e8a5f;padding:8px 12px;border-radius:8px;rotate:-3deg}
@@ -66,14 +71,14 @@ document.body.insertAdjacentHTML('beforeend',`<div class="pk-oben"><a href="${zu
 <div class="pkm-kopf"><a href="${zu('start')}">Pflanzen<span style="color:#c6e36b">kompass</span></a><button type="button" class="pkm-zu">Schließen ✕</button></div>
 <div class="pkm-feld" role="navigation" aria-label="Seiten"><p class="pkm-mitte" aria-hidden="true">Pflanzen<span>kompass</span></p>
 ${ding(0,'Erste Schritte',zu('faq'),50,15,27,12,'<div class="pk-komp"><img src="bilder/weg-kompass.webp" alt="" loading="lazy"><b>Erste Schritte</b></div>')}
-${ding(1,'Dossiers','dossiers.html',18,27,75,20,'<div class="pk-buch"><b>Dossiers</b><small>50 Themen mit Quellen</small></div>')}
+${ding(1,'Dossiers','dossiers.html',18,27,75,20,'<div class="pk-foto f-buch"><img src="bilder/menue/buch.webp" alt="" loading="lazy"><b>Dossiers<small>50 Themen mit Quellen</small></b></div>')}
 ${ding(2,'Aufklärung','aufklaerung.html',82,26,27,31,'<div class="pk-auge"><img src="bilder/iris.jpg" alt="" loading="lazy"><b>Aufklärung</b></div>')}
-${ding(3,'Spickzettel','spickzettel.html',19,75,72,69,'<div class="pk-akte"><span></span><b>Spickzettel</b></div>')}
+${ding(3,'Spickzettel','spickzettel.html',19,75,72,69,'<div class="pk-foto f-mappe"><img src="bilder/menue/mappe.webp" alt="" loading="lazy"><b>Spickzettel</b></div>')}
 ${ding(4,'Alltag','alltag.html',50,83,26,82,'<div class="pk-dose2"><img src="bilder/alltag/dose.webp" alt="" loading="lazy"><b>Alltag</b></div>')}
-${ding(5,'Siegel','siegel.html',81,75,74,88,'<div class="pk-siegel"><svg viewBox="0 0 200 200"><polygon points="'+zacken+'" fill="#c6e36b"/><circle cx="100" cy="100" r="78" fill="none" stroke="#173d2b" stroke-width="3"/><circle cx="100" cy="100" r="55" fill="#173d2b"/><path id="pk-rd" d="M100 34a66 66 0 1 1-.1 0" fill="none"/><text font-family="Figtree,sans-serif" font-weight="800" font-size="13" letter-spacing="1.5" fill="#173d2b"><textPath href="#pk-rd">VEGAN · TIERWOHL · TIERVERSUCHE ·</textPath></text><text x="100" y="109" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="27" fill="#fff">SIEGEL</text></svg></div>')}
+${ding(5,'Siegel','siegel.html',81,75,74,88,'<div class="pk-foto f-siegel"><img src="bilder/menue/siegel.webp" alt="" loading="lazy"><b>Siegel</b></div>')}
 </div>
 <a class="pkm-ich" href="ueber-mich.html"><img src="bilder/ich/avatar.jpg" alt="" loading="lazy"><span><b>Über mich</b><small>Wer hinter Pflanzenkompass steckt</small></span></a>
-<div class="pkm-fuss"><a href="${zu('start')}">Start</a><a href="${zu('suche')}">Suche</a><a href="${zu('impressum')}">Impressum</a><a href="${zu('datenschutz')}">Datenschutz</a><a href="${zu('haftung')}">Haftungsausschluss</a></div></div>`);
+<p style="margin:14px 0 0;text-align:center;font:500 12px Figtree,sans-serif;color:#ffffffa0">Die Gegenstände im Menü sind teils KI-Bilder.</p><div class="pkm-fuss"><a href="${zu('start')}">Start</a><a href="${zu('suche')}">Suche</a><a href="${zu('impressum')}">Impressum</a><a href="${zu('datenschutz')}">Datenschutz</a><a href="${zu('haftung')}">Haftungsausschluss</a></div></div>`);
 const M=document.getElementById('pkm'),K=document.querySelector('.pk-oben button'),X=M.querySelector('.pkm-zu');
 const setze=o=>{if(o===M.classList.contains('auf'))return;M.classList.toggle('auf',o);K.setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':'';if(o)setTimeout(()=>X.focus(),60);else K.focus({preventScroll:true})};
 K.onclick=()=>setze(true);X.onclick=()=>setze(false);
